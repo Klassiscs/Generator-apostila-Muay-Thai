@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page { size: A4; margin: 30mm 20mm 20mm 30mm; }
+  @page:first { margin: 0; background: #111; }
+  * { box-sizing: border-box; }
+
+  body { font-family: 'Times New Roman', Georgia, serif; font-size: 12pt; line-height: 1.5; color: #1a1a1a; text-align: justify; hyphens: auto; -webkit-hyphens: auto; word-wrap: break-word; overflow-wrap: break-word; margin: 0; padding: 0; }
+
+  /* ===== COVER PAGE V2 ===== */
+  h1 { font-size: 22pt; font-weight: bold; text-align: center; text-transform: uppercase; color: #ffffff; margin: 0; padding: 30pt 30pt 6pt 30pt; page-break-after: avoid; background: #111; }
+  h2.subtitle { page-break-before: avoid; color: #e67e22; border-bottom: none; font-size: 14pt; text-align: center; margin: 0; padding: 0 30pt 20pt 30pt; background: #111; font-style: italic; }
+  div[align="center"] { text-align: center; background: #111; padding: 40pt 0 30pt 0; margin: 0; }
+  div[align="center"] img { max-width: 420pt; width: 90%; height: auto; border-radius: 0; box-shadow: none; }
+  div[align="center"] + blockquote, h2.subtitle + blockquote { background: #111; border-left: 3pt solid #e67e22; color: #ccc; margin: 0; padding: 16pt 40pt 60pt 40pt; text-align: center; page-break-after: always; }
+  h2.subtitle + blockquote p, div[align="center"] + blockquote p { text-indent: 0; color: #ccc; }
+
+  /* Extra cover-page background filler to reach the bottom safely */
+  .cover-filler { background: #111; min-height: 50vh; }
+
+  /* ===== SUMARIO ABNT ===== */
+  h2.sumario-title { page-break-before: always; page-break-after: avoid; font-size: 18pt; font-weight: bold; color: #c35000; border-bottom: 2.5pt solid #c35000; padding-bottom: 6pt; margin-top: 0pt; margin-bottom: 14pt; text-align: center; letter-spacing: 2pt; }
+  .toc-container { width: 90%; margin: 0 auto 30pt auto; }
+  .toc-item { display: flex; align-items: baseline; margin-bottom: 8pt; }
+  .toc-link { color: #1a1a1a; text-decoration: none; font-weight: bold; font-size: 12pt; }
+  .toc-link:hover { color: #c35000; text-decoration: underline; }
+  .toc-dots { flex-grow: 1; border-bottom: 1.5pt dotted #999; margin: 0 10px; position: relative; top: -3pt; }
+  .toc-page { color: #1a1a1a; font-weight: bold; font-size: 12pt; }
+
+  /* ===== CHAPTER HEADINGS V2 ===== */
+  h2 { font-size: 16pt; font-weight: bold; color: #c35000; border-bottom: 2.5pt solid #c35000; padding-bottom: 4pt; margin-top: 18pt; margin-bottom: 10pt; page-break-after: avoid; page-break-before: always; }
+  h2.encerramento { page-break-before: always; }
+  h3 { font-size: 13pt; font-weight: bold; color: #2a2a2a; margin-top: 14pt; margin-bottom: 6pt; page-break-after: avoid; }
+  h4 { font-size: 12pt; font-weight: bold; color: #444; margin-top: 10pt; margin-bottom: 4pt; page-break-after: avoid; }
+  p { margin: 0 0 8pt 0; text-indent: 1.25cm; orphans: 3; widows: 3; }
+
+  /* ===== IMAGES V2 ===== */
+  .img-container { text-align: center; margin: 14pt 0; page-break-inside: avoid; }
+  .img-container img { max-width: 85%; max-height: 280pt; height: auto; border-radius: 4pt; box-shadow: 0 1pt 4pt rgba(0,0,0,0.15); }
+  .caption { text-align: center; font-size: 10pt; color: #555; font-style: italic; margin-top: -8pt; margin-bottom: 12pt; text-indent: 0; }
+
+  /* ===== TABLES V2 ===== */
+  table { width: 100%; border-collapse: collapse; margin: 10pt 0 14pt 0; font-size: 10.5pt; page-break-inside: avoid; }
+  thead { background-color: #c35000; color: white; }
+  th { padding: 6pt 8pt; text-align: left; font-weight: bold; border: 1pt solid #a04000; }
+  td { padding: 5pt 8pt; border: 1pt solid #ddd; vertical-align: top; }
+  tbody tr:nth-child(even) { background-color: #faf5f0; }
+  tbody tr:hover { background-color: #fff0e0; }
+
+  /* ===== LISTS V2 ===== */
+  ol, ul { margin: 6pt 0 10pt 0; padding-left: 2cm; }
+  li { margin-bottom: 4pt; text-align: justify; }
+  li.sub-item { margin-left: 1cm; list-style-type: circle; }
+
+  /* ===== BLOCKQUOTES V2 ===== */
+  blockquote { margin: 10pt 0 10pt 1cm; padding: 8pt 12pt; border-left: 3.5pt solid #c35000; background-color: #fdf8f4; font-style: italic; color: #333; page-break-inside: avoid; }
+  blockquote p { text-indent: 0; margin: 4pt 0; }
+
+  /* ===== ALERTS V2 ===== */
+  .alert { margin: 12pt 0; padding: 10pt 14pt; border-radius: 4pt; border-left: 4pt solid; page-break-inside: avoid; }
+  .alert p { text-indent: 0; margin: 3pt 0; }
+  .alert-title { font-weight: bold; font-size: 11pt; margin-bottom: 4pt !important; text-indent: 0 !important; }
+  .alert-note { border-color: #0969da; background-color: #f0f6ff; }
+  .alert-note .alert-title { color: #0969da; }
+  .alert-tip { border-color: #1a7f37; background-color: #f0fff4; }
+  .alert-tip .alert-title { color: #1a7f37; }
+  .alert-important { border-color: #8250df; background-color: #f8f0ff; }
+  .alert-important .alert-title { color: #8250df; }
+  .alert-warning { border-color: #d4a017; background-color: #fffdf0; }
+  .alert-warning .alert-title { color: #9a6700; }
+  .alert-caution { border-color: #cf222e; background-color: #fff0f0; }
+  .alert-caution .alert-title { color: #cf222e; }
+
+  a { color: #c35000; text-decoration: none; }
+  code { background-color: #f4f0ec; padding: 1pt 4pt; border-radius: 3pt; font-size: 10.5pt; font-family: 'Consolas', 'Courier New', monospace; }
+
+  @media print {
+    h2 { page-break-before: always; }
+    h1 + h2 { page-break-before: avoid; }
+    .img-container { page-break-inside: avoid; }
+    table { page-break-inside: avoid; }
+    .alert { page-break-inside: avoid; }
+    blockquote { page-break-inside: avoid; }
+    h2, h3, h4 { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<h1>APOSTILA COMPLETA DE MUAY THAI</h1>
+<h2 class="subtitle">Equipe Thaifight — A Arte das 8 Armas</h2>
+<div align="center"><br><img src="file:///C:/Users/bruno/.gemini/antigravity-ide/brain/50a06b24-a513-4c68-87c2-ca833cd5816f/capa_thaifight.png" alt="Logotipo Oficial - Equipe Thaifight" width="500"><br><br></div>
+<blockquote><p><em>"O respeito é a base da arte marcial. Que sua jornada no Muay Thai seja repleta de aprendizado, disciplina e evolução!"</em></p></blockquote>
+<h2 class="sumario-title" id="sumario">SUMÁRIO</h2>
+<div class="toc-container">
+
+        <div class="toc-item">
+          <a href="#1-introducao-o-que-e-muay-thai" class="toc-link">1. INTRODUÇÃO: O QUE É MUAY THAI?</a>
+          <span class="toc-dots"></span>
+          <span class="toc-page">4</span>
+        </div>
+
+        <div class="toc-item">
+          <a href="#2-os-mandamentos-do-muay-thai" class="toc-link">2. OS MANDAMENTOS DO MUAY THAI</a>
+          <span class="toc-dots"></span>
+          <span class="toc-page">5</span>
+        </div>
+
+        <div class="toc-item">
+          <a href="#3-a-historia-do-muay-thai" class="toc-link">3. A HISTÓRIA DO MUAY THAI</a>
+          <span class="toc-dots"></span>
+          <span class="toc-page">6</span>
+        </div>
+
+        <div class="toc-item">
+          <a href="#4-8-regras-de-ouro-para-iniciantes" class="toc-link">4. 8 REGRAS DE OURO PARA INICIANTES</a>
+          <span class="toc-dots"></span>
+          <span class="toc-page">10</span>
+        </div>
+
+        <div class="toc-item">
+          <a href="#5-equipamentos-e-roupas-para-muay-thai" class="toc-link">5. EQUIPAMENTOS E ROUPAS PARA MUAY THAI</a>
+          <span class="toc-dots"></span>
+          <span class="toc-page">12</span>
+        </div>
+
+        <div class="toc-item">
+          <a href="#6-treino" class="toc-link">6. TREINO</a>
+          <span class="toc-dots"></span>
+          <span class="toc-page">15</span>
+        </div>
+
+        <div class="toc-item">
+          <a href="#7-lutas-de-muay-thai" class="toc-link">7. LUTAS DE MUAY THAI</a>
+          <span class="toc-dots"></span>
+          <span class="toc-page">17</span>
+        </div>
+
+        <div class="toc-item">
+          <a href="#8-graduacao-no-muay-thai" class="toc-link">8. GRADUAÇÃO NO MUAY THAI</a>
+          <span class="toc-dots"></span>
+          <span class="toc-page">21</span>
+        </div>
+
+        <div class="toc-item">
+          <a href="#9-termos-em-tailandes-utilizados-no-muay-thai" class="toc-link">9. TERMOS EM TAILANDÊS UTILIZADOS NO MUAY THAI</a>
+          <span class="toc-dots"></span>
+          <span class="toc-page">25</span>
+        </div>
+
+        <div class="toc-item">
+          <a href="#10-tecnicas-de-muay-thai" class="toc-link">10. TÉCNICAS DE MUAY THAI</a>
+          <span class="toc-dots"></span>
+          <span class="toc-page">27</span>
+        </div>
+
+        <div class="toc-item">
+          <a href="#11-golpes-do-muay-thai" class="toc-link">11. GOLPES DO MUAY THAI</a>
+          <span class="toc-dots"></span>
+          <span class="toc-page">29</span>
+        </div>
+</div>
+<h2 id="1-introducao-o-que-e-muay-thai">1. INTRODUÇÃO: O QUE É MUAY THAI?</h2>
+<p>O <strong>Muay Thai</strong> (มวยไทย), mundialmente conhecido como a <strong>"Arte das Oito Armas"</strong>, é a arte marcial nacional, o esporte e o maior orgulho cultural do Reino da Tailândia. A palavra <em>Muay</em> deriva do sânscrito <em>Mavya</em>, que significa "unir" ou "combater", e <em>Thai</em> refere-se ao povo tailandês — traduzindo-se literalmente como <strong>"A Luta dos Livres"</strong>.</p>
+<p>Diferente de outras artes marciais orientais que possuem um viés predominantemente filosófico ou de defesa pessoal de baixo contato, o Muay Thai foi forjado nos campos de batalha e na luta pela sobrevivência de um povo. É um esporte de <strong>full-contact</strong> (contato total) que transforma o corpo inteiro em arma. Os lutadores — chamados de <strong>Nak Muay</strong> (นักมวย) — utilizam <strong>punhos, cotovelos, joelhos e canelas</strong> de forma combinada e extremamente eficiente, justificando o apelido de "8 armas".</p>
+<p>Para o povo tailandês, o Muay Thai transcende o esporte. Ele é uma via de ascensão social para famílias humildes do interior, uma filosofia de vida enraizada no budismo, uma demonstração viva da resiliência e da identidade nacional, transmitindo valores inestimáveis como <strong>respeito, honra, disciplina, humildade e gratidão</strong>.</p>
+<div class="alert alert-important"><p class="alert-title">⚠️ Importante</p><p><strong>"Nak Muay"</strong> (นักมวย) é o termo tailandês para designar um praticante ou lutador de Muay Thai. Se o praticante for mulher, utiliza-se <strong>"Nak Muay Ying"</strong> (นักมวยหญิง). Lutadores estrangeiros (ocidentais) são frequentemente chamados de <strong>"Nak Muay Farang"</strong> na Tailândia.</p></div>
+<h3 id="por-que-a-arte-das-8-armas">Por que "A Arte das 8 Armas"?</h3>
+<p>O Muay Thai é chamado assim porque utiliza 8 pontos de contato do corpo como instrumentos de ataque e defesa, diferenciando-o radicalmente de outras artes marciais:</p>
+<table>
+<thead><tr><th>Arma</th><th>Parte do Corpo</th><th>Termo em Tailandês</th></tr></thead>
+<tbody>
+<tr><td>1–2</td><td>Punhos</td><td>Mahd (หมัด)</td></tr>
+<tr><td>3–4</td><td>Cotovelos</td><td>Sok (ศอก)</td></tr>
+<tr><td>5–6</td><td>Joelhos</td><td>Khao (เข่า)</td></tr>
+<tr><td>7–8</td><td>Canelas/Pés</td><td>Teh (เตะ) / Teep (ถีบ)</td></tr>
+</tbody></table>
+<h2 id="2-os-mandamentos-do-muay-thai">2. OS MANDAMENTOS DO MUAY THAI</h2>
+<p>O Muay Thai carrega um forte código de honra e conduta que atravessa séculos. O verdadeiro Nak Muay não se define apenas pela habilidade técnica no ringue, mas pela sua postura e caráter fora dele. Esses mandamentos são passados de Kru (mestre) para aluno desde a primeira aula e devem ser seguidos por toda a vida marcial.</p>
+<ol>
+<li><strong>Respeitar o seu Mestre (Kru) e os mais graduados acima de tudo.</strong> O Kru dedicou sua vida para transmitir o conhecimento. Sem ele, não há aprendizado.</li>
+<li><strong>Respeitar o seu local de treino (Kai Muay / ค่ายมวย).</strong> A academia é o seu templo. Ao entrar e sair, deve-se saudar o espaço com reverência. Nunca pise no tatame de chinelo ou com os pés sujos.</li>
+<li><strong>Manter a disciplina, assiduidade e pontualidade nos treinos.</strong> A consistência supera o talento. Não existe evolução sem presença e dedicação diária.</li>
+<li><strong>Nunca utilizar as técnicas do Muay Thai fora do contexto esportivo.</strong> A força e as habilidades adquiridas devem ser usadas exclusivamente para proteção e esporte, jamais para a violência injustificada ou para oprimir os mais fracos.</li>
+<li><strong>Cultivar a paciência e a humildade,</strong> independentemente do seu nível de habilidade ou do número de vitórias. O Nak Muay que se acha invencível está prestes a ser humilhado.</li>
+<li><strong>Zelar pela higiene pessoal e do seu equipamento,</strong> respeitando os colegas de treino: unhas das mãos e dos pés cortadas, roupas limpas, equipamento higienizado.</li>
+<li><strong>Honrar a sua equipe (Camp) e a bandeira do Muay Thai em qualquer situação,</strong> seja em competições, seminários, encontros sociais ou no dia a dia.</li>
+<li><strong>Não desistir perante a dor ou a exaustão.</strong> O Muay Thai forja o espírito indomável (<em>Jai Dee</em> — จัยดี — "coração forte"). A dor é temporária, a desistência é permanente.</li>
+</ol>
+<h2 id="3-a-historia-do-muay-thai">3. A HISTÓRIA DO MUAY THAI</h2>
+<h3 id="a-origem-do-muay-boran">A origem do Muay Boran</h3>
+<p>As raízes do Muay Thai remontam a mais de <strong>2.000 anos</strong>, época em que tribos nômades da etnia Tai migraram do sul da China (região da província de Yunnan) rumo ao Sudeste Asiático, estabelecendo-se onde hoje é o território da Tailândia. Durante esse longo percurso migratório que levou séculos, essas tribos enfrentaram constantes ataques de povos rivais, como birmaneses, khmer (cambojanos) e vietnamitas.</p>
+<p>Para sobreviver e defender seu território, desenvolveram táticas de combate chamadas <strong>Chupasart</strong> (ชูปาศาสตร์), que combinavam o uso de armas brancas (espadas, lanças, bastões, escudos) com técnicas de luta corporal desarmada. O Chupasart era ensinado aos soldados como uma arte militar completa.</p>
+<p>Em tempos de paz, ou quando perdiam suas armas no calor da batalha, os soldados siameses precisavam de um método eficaz de combate corpo a corpo. Assim nasceu o <strong>Muay Boran</strong> (มวยโบราณ — "Boxe Antigo"). Sem regras rígidas, ringues ou categorias de peso, o Muay Boran era uma técnica brutal de guerra com o objetivo simples de incapacitar ou matar o inimigo. As mãos e antebraços eram enrolados com <strong>cordas de cânhamo</strong> (<em>Kard Chuek</em> — คาดเชือก) para proteger os ossos e transformar os punhos em armas cortantes. A técnica, ao ser criada, possuía influências de artes marciais chinesas ancestrais, mas adaptou-se rapidamente ao biotipo, ao terreno e às necessidades específicas do povo siamês (antigo nome da Tailândia).</p>
+<div class="alert alert-note"><p class="alert-title">📘 Nota</p><p>A transição do Chupasart (combate com armas) para o Muay Boran (combate desarmado) foi a <strong>mudança crucial</strong> que deu origem ao que conhecemos hoje. Essa abolição do uso de armas como foco principal formou a base da "Arte das 8 Armas".</p></div>
+<h3 id="um-pouco-da-historia">Um pouco da história</h3>
+<p>Com o passar dos séculos, o Muay Boran transitou dos campos de batalha sangrentos para os <strong>festivais religiosos nos vilarejos e templos budistas</strong>, tornando-se uma atração cultural e uma forma de entretenimento em toda a Tailândia. Reis tailandeses não apenas apoiavam a prática, como eram exímios lutadores:</p>
+<ul>
+<li><strong>Rei Naresuan, o Grande (1590–1605):</strong> Guerreiro lendário que libertou o Sião do domínio birmanês. Incentivou o treino militar de Muay Boran entre todos os seus soldados, tornando-o obrigatório no exército real.</li>
+<li><strong>Phra Chao Sua — O "Rei Tigre" (1703–1709):</strong> Tão apaixonado pela arte que disfarçava-se de homem comum para lutar em feiras de vilarejos e testar suas habilidades contra campeões locais, sem revelar sua identidade real.</li>
+</ul>
+<div class="img-container"><img src="file:///C:/Users/bruno/.gemini/antigravity-ide/brain/50a06b24-a513-4c68-87c2-ca833cd5816f/nai_khanom_tom_1782956743864.png" alt="Nai Khanom Tom — O Pai do Muay Thai"></div>
+<p class="caption"><em>Ilustração de Nai Khanom Tom, herói nacional e pai do Muay Thai, em sua lendária vitória de 1774.</em></p>
+<p>O herói nacional mais reverenciado do Muay Thai é <strong>Nai Khanom Tom</strong> (นายขนมต้ม). Em <strong>1767</strong>, durante a devastadora invasão birmanesa à antiga capital <strong>Ayutthaya</strong>, ele foi capturado junto a milhares de prisioneiros siameses. Em <strong>1774</strong>, durante o festival de Hongsawadi, o rei birmanês Hsinbyushin ordenou um torneio de combate. Nai Khanom Tom pediu para lutar e <strong>derrotou consecutivamente 10 dos melhores lutadores birmaneses sem intervalo de descanso</strong>. O rei da Birmânia, impressionado, declarou: <em>"Cada parte do corpo dos siameses é envenenada de armas. Mesmo com as mãos nuas, ele pode derrotar dez homens."</em> Sua vitória garantiu sua liberdade e a de seus companheiros.</p>
+<div class="alert alert-important"><p class="alert-title">⚠️ Importante</p><p>O dia <strong>17 de março</strong> é celebrado como o <strong>"Dia Nacional do Muay Thai"</strong> (Dia de Nai Khanom Tom) em toda a Tailândia, com torneios especiais, desfiles e homenagens ao maior guerreiro da arte.</p></div>
+<p><strong>A Modernização (Século XX):</strong> Nos anos <strong>1920 a 1930</strong>, durante o reinado do Rei <strong>Rama VII</strong> (Prajadhipok), o esporte passou por uma transformação drástica para se alinhar aos padrões esportivos internacionais e reduzir a mortalidade e os ferimentos graves que eram frequentes:</p>
+<ul>
+<li>Introduziram-se os <strong>ringues com cordas</strong> (antes, as lutas eram em pátios abertos com círculos de corda no chão).</li>
+<li>As <strong>luvas de boxe acolchoadas</strong> substituíram as cordas de cânhamo (<em>Kard Chuek</em>).</li>
+<li>Criaram-se <strong>categorias de peso</strong>, <strong>regras claras</strong>, <strong>árbitros</strong> e <strong>rounds cronometrados</strong>.</li>
+<li>Nasceu aí o <strong>Muay Thai moderno</strong> como o conhecemos.</li>
+</ul>
+<h3 id="e-aqui-no-brasil">E aqui no Brasil?</h3>
+<p>O Muay Thai chegou ao Brasil em <strong>1979</strong>, na cidade de <strong>Curitiba (PR)</strong>, pelas mãos do Grão-Mestre <strong>Nélio Naja</strong> (Nélio Borges de Souza, 1957–2018). Nélio aprendeu técnicas de combate durante seu período como militar e em passagens pela Europa, onde teve contato com praticantes de Boxe Tailandês. Ao retornar ao Brasil, fundou sua academia mesclando elementos do Muay Thai com técnicas de Taekwondo, Boxe e Karate que já dominava, criando um estilo inicialmente conhecido como <strong>"Boxe Tailandês à brasileira"</strong> — que, anos depois, revelou possuir diferenças significativas em relação ao Muay Thai purista praticado nos estádios da Tailândia.</p>
+<p><strong>Nomes fundamentais na difusão do Muay Thai no Brasil:</strong></p>
+<ul>
+<li><strong>Rudimar Fedrigo</strong> — Fundador da lendária academia <strong>Chute Boxe</strong> (Curitiba), responsável por formar uma geração inteira de campeões mundiais de MMA.</li>
+<li><strong>Luiz Alves</strong> — Pioneiro na difusão do esporte no Rio de Janeiro.</li>
+<li><strong>Flávio Molina</strong> — Um dos maiores responsáveis pela organização do Muay Thai em São Paulo.</li>
+<li><strong>Wellington "Narany" Dias</strong> — Mestre de diversas gerações de lutadores paulistas.</li>
+</ul>
+<p>Esses mestres formaram campeões que levaram o nome do Muay Thai brasileiro ao topo mundial do Vale-Tudo e do MMA, como <strong>Anderson Silva</strong>, <strong>Wanderlei Silva</strong>, <strong>José "Pelé" Landi-Jons</strong> e <strong>Maurício "Shogun" Rua</strong>.</p>
+<h3 id="o-muay-thai-nos-dias-de-hoje">O Muay Thai nos dias de hoje</h3>
+<p>Hoje, o Muay Thai vive sua <strong>era de ouro mundial</strong>. Na Tailândia, os grandes templos sagrados do esporte continuam ativos e mais fortes do que nunca:</p>
+<ul>
+<li><strong>Rajadamnern Stadium</strong> (ราชดำเนินสเตเดียม) — Construído em <strong>1945</strong>, é o estádio mais antigo e prestigiado da Tailândia. Recentemente reformulado com o evento <strong>Rajadamnern World Series (RWS)</strong>, que profissionalizou o pagamento dos lutadores e atraiu atenção global.</li>
+<li><strong>Lumpinee Stadium</strong> (สนามมวยลุมพินี) — Inaugurado em <strong>1956</strong> e transferido para instalações modernas em 2014, é o segundo templo sagrado, rivalizando com o Rajadamnern em prestígio.</li>
+</ul>
+<p>Além disso, eventos de entretenimento globais como o <strong>ONE Championship</strong> (Singapura), <strong>RWS</strong> e a <strong>IFMA</strong> (International Federation of Muaythai Associations — que organiza o Campeonato Mundial de Muay Thai amador e trabalha rumo à inclusão olímpica) elevaram significativamente o status e a remuneração dos lutadores. A globalização da informação através de portais especializados como o <strong>Acervo Thai</strong> e de treinadores que interagem mundialmente aproxima a verdadeira tradição tailandesa do resto do mundo, corrigindo gradualmente os equívocos e "invenções" ocidentais que se cristalizaram ao longo das décadas.</p>
+<h2 id="4-8-regras-de-ouro-para-iniciantes">4. 8 REGRAS DE OURO PARA INICIANTES</h2>
+<p>Iniciar no Muay Thai pode ser intimidador e fisicamente exigente. Muitos alunos desistem nas primeiras semanas por falta de orientação ou expectativas irreais. Para acelerar o aprendizado, evitar lesões e construir uma base sólida, siga estas oito regras fundamentais:</p>
+<ol>
+<li><strong>A Base (Jot Muay / จดมวย) é tudo.</strong> Mantenha sempre o equilíbrio, com o peso bem distribuído entre as duas pernas. Pés muito juntos ou muito separados destroem sua defesa e a potência dos golpes. A base é o alicerce de tudo: sem ela, nenhum golpe funciona.</li>
+</ol>
+<ol>
+<li><strong>Guarda Alta, sempre.</strong> As mãos devem estar na altura das sobrancelhas e das bochechas, com os cotovelos fechados protegendo as costelas. No Muay Thai, uma guarda baixa é um convite direto para cotoveladas no rosto e chutes na cabeça.</li>
+</ol>
+<ol>
+<li><strong>Respire corretamente.</strong> Solte o ar ao golpear (o famoso som expulsivo "Ixx!" ou "Uish!"). Essa expiração forçada tensiona o abdômen, protegendo-o de contragolpes, e evita que você prenda a respiração — o que causa fadiga acelerada e tontura.</li>
+</ol>
+<ol>
+<li><strong>O Quadril é o Motor.</strong> A potência dos socos, joelhadas e chutes <strong>nasce no giro do quadril</strong>, não apenas na força bruta dos braços ou das pernas. Sem a rotação correta do quadril, o golpe perde até 60% da sua potência. Pense no quadril como o eixo de um taco de beisebol.</li>
+</ol>
+<ol>
+<li><strong>Escute seu Treinador (Kru).</strong> Não tente imitar vídeos de nocautes espetaculares na sua primeira semana. O domínio absoluto do básico — direto, cruzado, chute circular, bloqueio e teep — é o que vence lutas profissionais e define a longevidade na carreira.</li>
+</ol>
+<ol>
+<li><strong>Não pule corda de má vontade.</strong> Pular corda não é "castigo" nem "enrolação". Ela fortalece a panturrilha (essencial para a base e para o clinche), melhora o condicionamento cardiorrespiratório e desenvolve a sincronia dos pés (footwork) e o ritmo.</li>
+</ol>
+<ol>
+<li><strong>Paciência no Sparring (luta-treino).</strong> Sparring não é briga de rua. O objetivo é aprender <strong>tempo, distância e visão de luta</strong>, não nocautear seu parceiro de treino. Quem bate forte demais no sparring perde parceiros e respeito na academia.</li>
+</ol>
+<ol>
+<li><strong>Hidratação e Descanso.</strong> Beba muita água antes, durante e após o treino. Permita que o corpo se recupere entre as sessões. O Muay Thai exige demais das articulações, canelas e músculos. Treinar machucado ou exausto gera lesões crônicas.</li>
+</ol>
+<h2 id="5-equipamentos-e-roupas-para-muay-thai">5. EQUIPAMENTOS E ROUPAS PARA MUAY THAI</h2>
+<div class="img-container"><img src="file:///C:/Users/bruno/.gemini/antigravity-ide/brain/50a06b24-a513-4c68-87c2-ca833cd5816f/equipamentos_muaythai_1782956698996.png" alt="Equipamentos essenciais para o treino de Muay Thai"></div>
+<p class="caption"><em>Conjunto dos principais equipamentos utilizados no treino de Muay Thai.</em></p>
+<h3 id="roupas-do-muay-thai">Roupas do Muay Thai</h3>
+<ul>
+<li><strong>Shorts de Muay Thai (Gangkeng Muay / กางเกงมวย):</strong> Calções curtos tradicionais feitos de cetim, nylon ou poliéster, com fendas laterais largas e cintura elástica. São projetados dessa forma para <strong>não restringir o movimento das pernas</strong> durante chutes altos, joelhadas voadoras e movimentações do clinche. Os shorts tradicionais costumam ter escritas em tailandês, bordados de dragões, elefantes (símbolo nacional), tigres ou franjas decorativas nas laterais. As cores geralmente representam o campo de treinamento (Kai Muay) do lutador.</li>
+</ul>
+<ul>
+<li><strong>Camiseta ou Top:</strong> Em treinos regulares, usa-se camiseta regata, dry-fit ou rashguard (para mulheres, top esportivo reforçado). Na Tailândia, devido ao calor tropical intenso, é extremamente comum que os homens treinem sem camisa — prática que respeita a cultura local mas pode ser adaptada em academias ocidentais.</li>
+</ul>
+<h3 id="equipamentos">Equipamentos</h3>
+<ul>
+<li><strong>Luvas de Boxe (Gloves):</strong> Medidas em onças (oz). A escolha do tamanho depende da finalidade:</li>
+</ul>
+<table>
+<thead><tr><th>Peso da Luva</th><th>Finalidade Principal</th></tr></thead>
+<tbody>
+<tr><td>8oz – 10oz</td><td>Lutas profissionais (competição)</td></tr>
+<tr><td>12oz</td><td>Treino em saco e aparadores (paos)</td></tr>
+<tr><td>14oz</td><td>Sparring (para atletas leves, até 65kg)</td></tr>
+<tr><td>16oz</td><td>Sparring (padrão obrigatório para segurança)</td></tr>
+</tbody></table>
+<ul>
+<li><strong>Caneleiras (Shin Guards):</strong> Protegem a canela e o peito do pé contra os impactos dos bloqueios ósseos dos chutes adversários. <strong>Indispensáveis em sparring.</strong> Sem caneleira, um bloqueio canela contra canela pode causar fraturas graves (como a famosa lesão de Anderson Silva no UFC 168).</li>
+</ul>
+<ul>
+<li><strong>Protetor Bucal (Mouth Guard):</strong> Protege os dentes, os lábios e a gengiva, evita cortes internos e reduz significativamente a chance de concussão cerebral (pois absorve e distribui o impacto do choque mandibular). Deve ser <strong>termo-moldável</strong> (aquecido em água quente e moldado aos seus dentes) para garantir encaixe perfeito e não cair durante o combate.</li>
+</ul>
+<ul>
+<li><strong>Protetor Genital (Coquilha / Cup):</strong> Absolutamente indispensável para homens em qualquer treino com contato. Existem dois tipos: a coquilha tradicional de plástico rígido (com ou sem elástico) e o protetor de aço utilizado nos estádios tailandeses, que oferece proteção máxima e é preso por uma faixa de pano no quadril.</li>
+</ul>
+<h3 id="como-colocar-ataduras-hand-wraps">Como colocar ataduras (Hand Wraps)</h3>
+<p>A <strong>atadura elástica</strong> (ou bandagem) de <strong>3 a 5 metros</strong> é um dos itens mais importantes do kit. Ela mantém os 27 pequenos ossos da mão, os dedos e o pulso firmemente alinhados, prevenindo fraturas por impacto durante os socos e as cotoveladas.</p>
+<p><strong>Passo a passo resumido:</strong></p>
+<ol>
+<li>Coloque o polegar na laçada inicial da bandagem.</li>
+<li><strong>Trave o pulso</strong> com 3 a 4 voltas firmes (sem apertar demais).</li>
+<li>Suba pelo dorso da mão até os nós dos dedos (articulações metacarpofalangeanas).</li>
+<li><strong>Passe entre cada dedo</strong> (entre mindinho e anelar, anelar e médio, médio e indicador), voltando sempre ao pulso para criar camadas de proteção.</li>
+<li>Cubra os nós dos dedos com 2 a 3 camadas extras, formando um <strong>acolchoamento</strong> na área de impacto dos socos.</li>
+<li>Finalize travando novamente no pulso com velcro.</li>
+</ol>
+<div class="alert alert-tip"><p class="alert-title">💡 Dica</p><p><strong>Dica:</strong> Mantenha a mão <strong>espalmada e os dedos abertos</strong> durante todo o processo. Se fechar o punho enquanto enrola a bandagem, ela ficará apertada demais quando você abrir a mão e pode prender a circulação sanguínea.</p></div>
+<h3 id="equipamentos-de-protecao-complementares">Equipamentos de proteção (complementares)</h3>
+<ul>
+<li><strong>Capacete (Head Guard):</strong> Obrigatório em sparring para iniciantes e em lutas amadoras (IFMA). Protege supercílios, têmporas e orelhas.</li>
+<li><strong>Protetor de tórax (Body Protector):</strong> Colete acolchoado usado pelo treinador durante a sessão de paos (aparadores) para absorver chutes e joelhadas aplicados pelo aluno com força total.</li>
+<li><strong>Cotoveleiras e joelheiras:</strong> Usadas em sparring técnico para reduzir o risco de cortes e hematomas acidentais.</li>
+<li><strong>Corda de pular:</strong> Ferramenta fundamental para aquecimento, condicionamento cardíaco e desenvolvimento do footwork. As cordas de PVC (speed ropes) são as mais populares por sua durabilidade e velocidade.</li>
+</ul>
+<h2 id="6-treino">6. TREINO</h2>
+<div class="img-container"><img src="file:///C:/Users/bruno/.gemini/antigravity-ide/brain/50a06b24-a513-4c68-87c2-ca833cd5816f/treino_pads_1782956734694.png" alt="Sessão de treino com paos (Thai Pads) em academia tradicional"></div>
+<p class="caption"><em>Treinador segurando os paos (aparadores) enquanto o atleta executa o chute circular com potência total — a essência do treino tailandês.</em></p>
+<p>Um treino tradicional de Muay Thai costuma ser extremamente intenso, com duração de <strong>1,5 a 2 horas</strong> por sessão. Na Tailândia, os atletas profissionais treinam <strong>duas vezes por dia</strong> (manhã e tarde), seis dias por semana. Abaixo, a estrutura típica de uma sessão completa:</p>
+<h3 id="estrutura-do-treino">Estrutura do Treino</h3>
+<table>
+<thead><tr><th>Fase</th><th>Atividade</th><th>Duração</th><th>Objetivo</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>Corrida (Roadwork)</strong></td><td>5–10 km</td><td>Condicionamento aeróbico de base, aquecimento cardiovascular</td></tr>
+<tr><td>2</td><td><strong>Pular corda</strong></td><td>15–20 min</td><td>Aquecimento, coordenação motora, fortalecimento da panturrilha</td></tr>
+<tr><td>3</td><td><strong>Sombra (Shadow Boxing)</strong></td><td>3 rounds (3 min cada)</td><td>Técnica no vazio, mentalização, equilíbrio, rotação de quadril</td></tr>
+<tr><td>4</td><td><strong>Paos (Thai Pads)</strong></td><td>3–5 rounds (3 min cada)</td><td>Combinações com força total no aparador do treinador; correção de postura</td></tr>
+<tr><td>5</td><td><strong>Saco de Pancadas (Heavy Bag)</strong></td><td>3–5 rounds (3 min cada)</td><td>Desenvolvimento de força pura, condicionamento de canela, drills repetitivos</td></tr>
+<tr><td>6</td><td><strong>Clinche (Plam)</strong></td><td>20–30 min contínuos</td><td>Domínio de nuca, desequilíbrios, joelhadas controladas, peso e balanço</td></tr>
+<tr><td>7</td><td><strong>Sparring</strong></td><td>3–5 rounds (controlados)</td><td>Combate técnico: tempo, distância, visão de luta, defesas</td></tr>
+<tr><td>8</td><td><strong>Condicionamento (PT)</strong></td><td>15–20 min</td><td>Abdominais, flexões, exercícios de pescoço (resistência ao clinche)</td></tr>
+<tr><td>9</td><td><strong>Alongamento final</strong></td><td>10 min</td><td>Recuperação muscular, prevenção de lesões, flexibilidade</td></tr>
+</tbody></table>
+<div class="alert alert-note"><p class="alert-title">📘 Nota</p><p><strong>Na Tailândia</strong>, os treinos de camp costumam começar entre 6h e 7h da manhã (sessão 1) e retornar entre 15h e 16h (sessão 2). Entre as sessões, os atletas descansam e se alimentam. A carga pode chegar a <strong>300 chutes por sessão no saco</strong>, além dos rounds de pao e clinche.</p></div>
+<h2 id="7-lutas-de-muay-thai">7. LUTAS DE MUAY THAI</h2>
+<h3 id="o-ringue">O ringue</h3>
+<div class="img-container"><img src="file:///C:/Users/bruno/.gemini/antigravity-ide/brain/50a06b24-a513-4c68-87c2-ca833cd5816f/ringue_muaythai_1782956707128.png" alt="Ringue tradicional de Muay Thai em estádio tailandês"></div>
+<p class="caption"><em>Ringue oficial de Muay Thai em estádio na Tailândia — elevado, com 4 cordas e cantos vermelho e azul.</em></p>
+<p>O ringue oficial <strong>não tem as medidas cravadas em 10m x 10m</strong>, como se popularizou erroneamente em alguns materiais didáticos antigos no Brasil. As dimensões oficiais são:</p>
+<table>
+<thead><tr><th>Característica</th><th>Especificação</th></tr></thead>
+<tbody>
+<tr><td>Área de luta (dentro das cordas)</td><td><strong>6,10m × 6,10m</strong> (mínimo) a <strong>7,30m × 7,30m</strong> (máximo)</td></tr>
+<tr><td>Altura do tablado</td><td>Aproximadamente <strong>1,0 a 1,5 metro</strong> do solo</td></tr>
+<tr><td>Cordas</td><td><strong>4 cordas</strong> horizontais, esticadas e revestidas de tecido</td></tr>
+<tr><td>Piso</td><td>Lona esticada sobre camadas de feltro e EVA para absorção de impacto</td></tr>
+<tr><td>Cantos</td><td>Vermelho (canto do lutador 1) e Azul (canto do lutador 2)</td></tr>
+</tbody></table>
+<h3 id="duracao-da-luta">Duração da luta</h3>
+<table>
+<thead><tr><th>Formato</th><th>Rounds</th><th>Duração</th><th>Intervalo</th><th>Contexto</th></tr></thead>
+<tbody>
+<tr><td><strong>Profissional (Tailândia)</strong></td><td>5 rounds</td><td>3 min cada</td><td>2 min</td><td>Rajadamnern, Lumpinee, RWS</td></tr>
+<tr><td><strong>Amador (IFMA)</strong></td><td>3 rounds</td><td>3 min cada</td><td>1–2 min</td><td>Campeonatos mundiais, jogos universitários</td></tr>
+<tr><td><strong>Entretenimento (ONE FC)</strong></td><td>3 ou 5 rounds</td><td>3 min cada</td><td>Varia</td><td>Luvas de MMA (4oz) em alguns formatos</td></tr>
+</tbody></table>
+<h3 id="pontuacao-e-proibicoes">Pontuação e proibições</h3>
+<p>A pontuação do Muay Thai tradicional tailandês é <strong>radicalmente diferente</strong> do sistema utilizado no boxe ocidental. Os juízes avaliam:</p>
+<ul>
+<li><strong>Contundência do golpe:</strong> Chutes circulares que conectam com a canela na costela, joelhadas no clinche e cotoveladas que cortam pontuam <strong>muito mais</strong> que jabs e diretos fracos.</li>
+<li><strong>Controle de combate:</strong> Quem dita o ritmo da luta, avança, encurrala e demonstra domínio territorial.</li>
+<li><strong>Equilíbrio e postura:</strong> Golpear sem perder o equilíbrio e receber golpes sem cambalear demonstra superioridade técnica.</li>
+<li><strong>Progressão da luta:</strong> No Muay Thai tradicional, os <strong>rounds 3 e 4</strong> costumam ser decisivos. Os rounds 1 e 2 são geralmente mais "frios" (os lutadores se estudam), e o round 5 pode ser menos relevante se um lutador já demonstrou clara superioridade.</li>
+</ul>
+<p><strong>Proibições absolutas (faltas graves):</strong></p>
+<ul>
+<li>❌ Morder, cuspir ou dar cabeçadas.</li>
+<li>❌ Golpear um adversário que já tocou o chão (ambos joelhos ou costas no tatame) ou que escorregou.</li>
+<li>❌ Dar joelhadas intencionais nas costas ou na coluna vertebral (acidentes no giro do clinche são tolerados, mas a intencionalidade gera punição severa e até desclassificação).</li>
+<li>❌ Cotoveladas ou chutes intencionais na nuca por trás.</li>
+<li>❌ Projeções de judô (por cima do quadril, como <em>uchi mata</em> ou <em>o-goshi</em>) — as quedas permitidas no Muay Thai são por <strong>desequilíbrio, alavanca no eixo e rasteiras curtas</strong> (ex: pegar a perna e empurrar, ou girar no clinche).</li>
+<li>❌ Agarrar as cordas do ringue para atacar ou se defender.</li>
+</ul>
+<h3 id="ordens-do-juiz">Ordens do juiz</h3>
+<p>O árbitro central utiliza comandos curtos em tailandês durante a luta:</p>
+<table>
+<thead><tr><th>Comando</th><th>Tailandês</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td><strong>"Chok!"</strong></td><td>ชก</td><td>"Lutem!" — Comando para iniciar ou retomar o combate</td></tr>
+<tr><td><strong>"Yut!"</strong></td><td>หยุด</td><td>"Parem!" — Ordena a parada (falta, queda, fim do round)</td></tr>
+<tr><td><strong>"Yaek!"</strong></td><td>แยก</td><td>"Separem!" — Ordena a separação dos lutadores travados no clinche</td></tr>
+</tbody></table>
+<h3 id="wai-kru">Wai Kru</h3>
+<div class="img-container"><img src="file:///C:/Users/bruno/.gemini/antigravity-ide/brain/50a06b24-a513-4c68-87c2-ca833cd5816f/waikru_mongkon_1782956690921.png" alt="Lutador executando o Wai Kru Ram Muay com o Mongkon na cabeça"></div>
+<p class="caption"><em>Nak Muay ajoelhado em reverência durante o Wai Kru, portando o Mongkon sagrado e o Prajied nos braços.</em></p>
+<p>"Wai" (ไหว้) é a reverência tradicional tailandesa — juntar as palmas das mãos em posição de oração à frente do rosto. "Kru" (ครู) significa professor ou mestre. O <strong>Wai Kru</strong> é o ritual sagrado de reverência realizado no ringue antes de toda luta, onde o lutador homenageia:</p>
+<ul>
+<li><strong>Buda</strong> (para os budistas) e as forças espirituais protetoras.</li>
+<li><strong>O Rei e a Pátria</strong> — símbolos da nação tailandesa.</li>
+<li><strong>Os pais</strong> — que lhe deram a vida.</li>
+<li><strong>O Kru (mestre)</strong> — que lhe deu a arte, a técnica e a disciplina.</li>
+</ul>
+<p>O lutador circula os quatro cantos do ringue, tocando cada poste com a mão, selando simbolicamente o espaço contra maus espíritos. Em seguida, ajoelha-se no centro e executa três reverências ao solo.</p>
+<h3 id="ram-muay">Ram Muay</h3>
+<p>"Ram" (รำ) significa "dança". O <strong>Ram Muay</strong> é a dança ritualística executada logo após o Wai Kru. É conduzida ao som da <strong>música ao vivo</strong> tocada pela banda tradicional do estádio, composta por:</p>
+<ul>
+<li><strong>Pi Chawa</strong> (ปี่ชวา) — Flauta tailandesa de som agudo e penetrante.</li>
+<li><strong>Glong Khaek</strong> (กลองแขก) — Par de tambores de couro.</li>
+<li><strong>Ching</strong> (ฉิ่ง) — Pequenos címbalos de bronze.</li>
+</ul>
+<p>A dança serve para selar e proteger o ringue, homenagear a escola, o campo de treinamento e o país de origem. Cada ginásio possui seu <strong>próprio padrão de passos e movimentos</strong>, revelando a linhagem marcial do lutador para quem entende a tradição. Além do aspecto espiritual, o Ram Muay funciona como um excelente <strong>alongamento neuromuscular</strong> antes do combate.</p>
+<div class="alert alert-important"><p class="alert-title">⚠️ Importante</p><p><strong>Mongkon (มงคล):</strong> A coroa sagrada usada na cabeça do lutador <strong>apenas durante o Wai Kru Ram Muay</strong>. Representa proteção espiritual, a bênção do mestre e a identidade do campo de treinamento. <strong>Somente o Kru pode colocar e retirar o Mongkon</strong> da cabeça do aluno — o lutador jamais deve tocá-lo sozinho. É removido antes do início da luta.</p></div>
+<h2 id="8-graduacao-no-muay-thai">8. GRADUAÇÃO NO MUAY THAI</h2>
+<div class="img-container"><img src="file:///C:/Users/bruno/.gemini/antigravity-ide/brain/50a06b24-a513-4c68-87c2-ca833cd5816f/Pasted image 20260702084827.png" alt="Pasted image"></div>
+<p class="caption"><em>Sistema de cores do Prajied (Kruang) utilizado para graduação no Muay Thai ocidentalizado.</em></p>
+<h3 id="ponto-fundamental-sobre-graduacao">Ponto fundamental sobre graduação</h3>
+<div class="alert alert-warning"><p class="alert-title">⚠️ Atenção</p><p><strong>Na Tailândia, o Muay Thai profissional NÃO POSSUI sistema de faixas, cinturões ou níveis de graduação para os lutadores.</strong> Um Nak Muay tailandês é definido pelo seu <strong>histórico de lutas (cartel)</strong>, seus <strong>títulos conquistados</strong> e sua <strong>habilidade demonstrada no ringue</strong>. Os termos de respeito são atribuídos pela função (Kru, Ajarn) ou pela idade e experiência.</p></div>
+<p>Porém, para organizar e popularizar a modalidade em escolas no ocidente e no Brasil, entidades e confederações criaram sistemas de classificação representados pelo uso de <strong>cores no Kruang / Prajied</strong> (a corda trançada usada no braço).</p>
+<h3 id="escala-numero-1-padrao-brasileiro-cbmt-cbmtb-e-variacoes">Escala número 1 — Padrão brasileiro (CBMT / CBMTB e variações)</h3>
+<p>O sistema mais difundido no Brasil divide as graduações em <strong>cores puras e pontas</strong> (cores intermediárias), de forma similar ao sistema de faixas de outras artes marciais:</p>
+<table>
+<thead><tr><th>Grau</th><th>Cor do Prajied</th><th>Nível</th></tr></thead>
+<tbody>
+<tr><td>1º</td><td>Branca</td><td>Iniciante</td></tr>
+<tr><td>2º</td><td>Branca ponta Vermelha</td><td>Iniciante avançado</td></tr>
+<tr><td>3º</td><td>Vermelha</td><td>Intermediário</td></tr>
+<tr><td>4º</td><td>Vermelha ponta Azul Claro</td><td>Intermediário avançado</td></tr>
+<tr><td>5º</td><td>Azul Claro</td><td>Avançado</td></tr>
+<tr><td>6º</td><td>Azul Claro ponta Azul Escuro</td><td>Avançado</td></tr>
+<tr><td>7º</td><td>Azul Escuro</td><td>Avançado superior</td></tr>
+<tr><td>8º</td><td>Azul Escuro ponta Verde</td><td>Graduado</td></tr>
+<tr><td>9º</td><td>Verde</td><td>Graduado</td></tr>
+<tr><td>10º</td><td>Verde ponta Marrom</td><td>Graduado avançado</td></tr>
+<tr><td>11º</td><td>Marrom</td><td>Pré-instrutor</td></tr>
+<tr><td>12º</td><td>Marrom ponta Preta</td><td>Aspirante a instrutor</td></tr>
+<tr><td>13º</td><td>Preta</td><td>Instrutor</td></tr>
+<tr><td>14º</td><td>Preta e Branca</td><td>Mestre</td></tr>
+<tr><td>15º</td><td>Preta e Dourada</td><td>Grão-Mestre</td></tr>
+</tbody></table>
+<div class="alert alert-note"><p class="alert-title">📘 Nota</p><p>As cores e a quantidade de graus <strong>podem variar ligeiramente</strong> entre federações e confederações estaduais e nacionais. A tabela acima representa o sistema mais comum utilizado no Brasil.</p></div>
+<h3 id="escala-numero-2-sistema-khan-wmc-ifma-kru-muay-thai-association">Escala número 2 — Sistema Khan (WMC / IFMA / Kru Muay Thai Association)</h3>
+<p>Para unificar a educação marcial internacionalmente, a <strong>Kru Muay Thai Association</strong> (vinculada ao governo tailandês) e a <strong>WMC (World Muaythai Council)</strong> estruturaram o sistema de <strong>15 graus (Khans)</strong> usando cores no Prajied para certificar praticantes, instrutores e mestres globalmente:</p>
+<table>
+<thead><tr><th>Khan</th><th>Cor</th><th>Categoria</th></tr></thead>
+<tbody>
+<tr><td>1–4</td><td>Branco, Branco-Amarelo, Amarelo, Verde</td><td>Praticante iniciante</td></tr>
+<tr><td>5–7</td><td>Verde-branco,  Azul, Azul-Branco</td><td>Praticante intermediário</td></tr>
+<tr><td>7–10</td><td>Marrom, Marrom-Branco, Vermelho</td><td>Praticante avançado</td></tr>
+<tr><td>11</td><td>Vermelho-Branco</td><td>Instrutor assistente</td></tr>
+<tr><td>12–13</td><td>Preto, Preto-Branco</td><td><strong>Kru (Professor)</strong></td></tr>
+<tr><td>14</td><td>Prata</td><td><strong>Ajarn (Mestre)</strong></td></tr>
+<tr><td>15</td><td>Ouro</td><td><strong>Ajarn Yai (Grão-Mestre)</strong></td></tr>
+<tr><td>16</td><td>Ouro-branco</td><td>Grão-Nestre de Honra</td></tr>
+</tbody></table>
+<h3 id="instrutores-professores-e-mestres">Instrutores, professores e mestres</h3>
+<p>Na estrutura tradicional tailandesa, as patentes são títulos sagrados chancelados após décadas de dedicação ao esporte:</p>
+<ul>
+<li><strong>Kru (ครู) — Professor/Instrutor:</strong> Pessoa capacitada a ensinar e transmitir o conhecimento da arte. No sistema Khan, corresponde aos graus 12 a 13. É o título mais comum para treinadores de academia.</li>
+</ul>
+<ul>
+<li><strong>Ajarn (อาจารย์) — Mestre Pleno:</strong> Treinador sênior de vasta experiência e conhecimento. A palavra vem do sânscrito <em>Acharya</em>, que significa "mestre erudito" ou "aquele que ensina pelo exemplo". Corresponde ao Khan 14.</li>
+</ul>
+<ul>
+<li><strong>Ajarn Yai (อาจารย์ใหญ่) — Grão-Mestre:</strong> O título mais elevado, reservado ao mestre supremo de uma linhagem. É uma honraria concedida por mérito e reconhecimento da comunidade marcial. Corresponde ao Khan 15 (Prajied Ouro/Dourado).</li>
+</ul>
+<h3 id="como-acontece-a-graduacao">Como acontece a graduação</h3>
+<p>No Brasil e no mundo ocidentalizado, as equipes realizam <strong>exames de avaliação semestrais ou anuais</strong>. A aprovação depende de critérios rigorosos que incluem:</p>
+<ul>
+<li><strong>Tempo mínimo de treino</strong> na graduação atual (geralmente 6 meses a 1 ano).</li>
+<li><strong>Frequência</strong> regular nos treinos (muitas academias exigem mínimo de 3x por semana).</li>
+<li><strong>Avaliação contínua</strong> do comportamento, respeito e disciplina ao longo do período.</li>
+<li><strong>Aprovação do Kru responsável</strong> — que pode recusar a participação de alunos que considere não estarem prontos.</li>
+</ul>
+<h3 id="o-exame-de-graduacao">O exame de graduação</h3>
+<p>O exame costuma ser um dos momentos mais <strong>desafiadores e marcantes</strong> na vida do Nak Muay. Sua estrutura típica inclui:</p>
+<ol>
+<li><strong>Prova Física:</strong> Centenas de flexões, agachamentos, abdominais e longos minutos pulando corda ininterruptamente. O objetivo é testar o limite do corpo e a resistência mental do aluno — a desistência elimina automaticamente.</li>
+</ol>
+<ol>
+<li><strong>Prova Técnica:</strong> Execução perfeita de combinações de golpes, defesas e movimentações na manopla/pao, condizentes com a graduação pretendida. O treinador avalia fluidez, potência, equilíbrio, velocidade e a correta nomenclatura dos golpes executados.</li>
+</ol>
+<ol>
+<li><strong>Prova de Combate (Sparring Avaliativo):</strong> Em graduações mais avançadas, o aluno deve demonstrar capacidade real de combate em rounds controlados contra adversários de nível igual ou superior.</li>
+</ol>
+<ol>
+<li><strong>Prova Teórica (Escrita):</strong> Em academias sérias e comprometidas com a preservação cultural — como a <strong>Equipe Thaifight</strong> —, exige-se uma <strong>prova escrita</strong> que avalia o conhecimento do aluno sobre história, regras, terminologia, tradições e cultura do Muay Thai.</li>
+</ol>
+<h2 id="9-termos-em-tailandes-utilizados-no-muay-thai">9. TERMOS EM TAILANDÊS UTILIZADOS NO MUAY THAI</h2>
+<p class="caption"><em>A escrita correta dos termos validados em tailandês romanizado e seus significados.</em></p>
+<h3 id="termos-basicos-utilizados-em-treinos">Termos básicos utilizados em treinos</h3>
+<table>
+<thead><tr><th>Termo</th><th>Tailandês</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td><strong>Nak Muay</strong></td><td>นักมวย</td><td>Lutador de Muay Thai (homem)</td></tr>
+<tr><td><strong>Nak Muay Ying</strong></td><td>นักมวยหญิง</td><td>Lutadora de Muay Thai (mulher)</td></tr>
+<tr><td><strong>Nak Muay Farang</strong></td><td>นักมวยฝรั่ง</td><td>Lutador estrangeiro/ocidental</td></tr>
+<tr><td><strong>Kru</strong></td><td>ครู</td><td>Professor/Instrutor</td></tr>
+<tr><td><strong>Ajarn</strong></td><td>อาจารย์</td><td>Mestre</td></tr>
+<tr><td><strong>Kai Muay</strong></td><td>ค่ายมวย</td><td>Campo de treinamento / Academia (Gym/Camp)</td></tr>
+<tr><td><strong>Jot Muay</strong></td><td>จดมวย</td><td>Postura de guarda, base de luta</td></tr>
+<tr><td><strong>Mongkon</strong></td><td>มงคล</td><td>Coroa sagrada usada na cabeça (Wai Kru)</td></tr>
+<tr><td><strong>Prajied / Kruang</strong></td><td>ประเจียด</td><td>Corda trançada no bíceps (amuleto/graduação)</td></tr>
+<tr><td><strong>Muay Khao</strong></td><td>มวยเข่า</td><td>Estilo focado em joelhadas e clinche</td></tr>
+<tr><td><strong>Muay Mat</strong></td><td>มวยหมัด</td><td>Estilo agressivo com socos pesados e low kicks</td></tr>
+<tr><td><strong>Muay Fimeu</strong></td><td>มวยฟิมือ</td><td>Estilo estrategista/técnico (contragolpeador)</td></tr>
+<tr><td><strong>Muay Tae</strong></td><td>มวยเตะ</td><td>Estilo especialista em chutes</td></tr>
+<tr><td><strong>Muay Sok</strong></td><td>มวยศอก</td><td>Estilo especialista em cotoveladas</td></tr>
+<tr><td><strong>Muay Pam</strong></td><td>มวยปล้ำ</td><td>Estilo especialista em clinche</td></tr>
+<tr><td><strong>Jai Dee</strong></td><td>จัยดี</td><td>"Coração forte" — ter coragem e determinação</td></tr>
+<tr><td><strong>Kard Chuek</strong></td><td>คาดเชือก</td><td>Lutas com cordas de cânhamo nas mãos (antigo)</td></tr>
+</tbody></table>
+<h3 id="cumprimentos-em-tailandes">Cumprimentos em tailandês</h3>
+<table>
+<thead><tr><th>Frase</th><th>Quem diz</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td><strong>Sawasdee Krap</strong> (สวัสดีครับ)</td><td>Homens</td><td>Olá / Adeus (formal)</td></tr>
+<tr><td><strong>Sawasdee Kha</strong> (สวัสดีค่ะ)</td><td>Mulheres</td><td>Olá / Adeus (formal)</td></tr>
+<tr><td><strong>Khop Khun Krap</strong> (ขอบคุณครับ)</td><td>Homens</td><td>Obrigado</td></tr>
+<tr><td><strong>Khop Khun Kha</strong> (ขอบคุณค่ะ)</td><td>Mulheres</td><td>Obrigada</td></tr>
+</tbody></table>
+<div class="alert alert-important"><p class="alert-title">⚠️ Importante</p><p>No Muay Thai, o cumprimento oficial é o <strong>"Sawasdee Krap"</strong> (para homens) ou <strong>"Sawasdee Kha"</strong> (para mulheres), acompanhado do gesto <em>Wai</em> (juntar as mãos à frente do rosto). <strong>Não se utiliza "Oss"</strong> (termo do Karate/Jiu-Jitsu japonês) no contexto do Muay Thai autêntico.</p></div>
+<h3 id="numeros-em-tailandes">Números em tailandês</h3>
+<p>Utilizados na contagem de exercícios, flexões, repetições e rounds durante o treino:</p>
+<table>
+<thead><tr><th>Número</th><th>Tailandês</th><th>Pronúncia</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>หนึ่ง</td><td><strong>Neung</strong></td></tr>
+<tr><td>2</td><td>สอง</td><td><strong>Song</strong></td></tr>
+<tr><td>3</td><td>สาม</td><td><strong>Sam</strong></td></tr>
+<tr><td>4</td><td>สี่</td><td><strong>See</strong></td></tr>
+<tr><td>5</td><td>ห้า</td><td><strong>Haa</strong></td></tr>
+<tr><td>6</td><td>หก</td><td><strong>Hok</strong></td></tr>
+<tr><td>7</td><td>เจ็ด</td><td><strong>Jed</strong></td></tr>
+<tr><td>8</td><td>แปด</td><td><strong>Paed</strong></td></tr>
+<tr><td>9</td><td>เก้า</td><td><strong>Gao</strong></td></tr>
+<tr><td>10</td><td>สิบ</td><td><strong>Sip</strong></td></tr>
+</tbody></table>
+<h2 id="10-tecnicas-de-muay-thai">10. TÉCNICAS DE MUAY THAI</h2>
+<h3 id="bases-e-posturas-jot-muay">Bases e posturas (Jot Muay / จดมวย)</h3>
+<div class="img-container"><img src="file:///C:/Users/bruno/.gemini/antigravity-ide/brain/50a06b24-a513-4c68-87c2-ca833cd5816f/base_guarda_1782956715497.png" alt="Postura de guarda correta do Muay Thai (Jot Muay)"></div>
+<p class="caption"><em>Posição de guarda (Jot Muay): tronco ereto, mãos na altura dos olhos, cotovelos protegendo costelas, queixo travado no peito.</em></p>
+<p>No Muay Thai tradicional, a postura exige que o <strong>tronco fique ereto</strong>, diferentemente do boxe inglês, onde o lutador esconde o queixo curvando excessivamente os ombros para frente. Essa verticalidade é necessária porque:</p>
+<ul>
+<li>O lutador precisa <strong>verificar chutes baixos e altos</strong> — o que é impossível com o tronco curvado à frente.</li>
+<li>O clinche exige <strong>equilíbrio e base firme</strong> em pé, o que se perde com uma postura inclinada.</li>
+<li>Cotoveladas e joelhadas exigem proximidade e postura ereta para gerar potência.</li>
+</ul>
+<p><strong>Elementos da postura correta:</strong></p>
+<ul>
+<li><strong>Pés:</strong> Distância de um ombro e meio entre si. O pé da frente apontado para o oponente, o pé de trás em ângulo de 45°. Peso levemente recuado (55% atrás, 45% na frente).</li>
+<li><strong>Mãos:</strong> Na altura dos olhos/sobrancelhas, protegendo o rosto. Os punhos semifechados, prontos para socar ou bloquear.</li>
+<li><strong>Cotovelos:</strong> Fechados, apontando para baixo, protegendo as costelas flutuantes (alvos preferenciais do chute circular).</li>
+<li><strong>Queixo:</strong> Travado no peito, nunca exposto. O queixo levantado é o convite para nocaute.</li>
+<li><strong>Ritmo:</strong> O peso oscila sutilmente, muitas vezes levantando a perna da frente (marcando o tempo/<em>timing</em>), facilitando um bloqueio rápido (canelada defensiva) ou um <em>teep</em> instantâneo.</li>
+</ul>
+<h3 id="movimentacoes-footwork">Movimentações (Footwork)</h3>
+<p>A "dança dos pés" do Muay Thai é <strong>menos saltitante</strong> que a do Karate e <strong>menos pendular</strong> (estilo peek-a-boo) que a do Boxe inglês. É controlada, econômica e sempre preparada para o chute e para o clinche.</p>
+<ul>
+<li><strong>Seub (สืบ) — Passo/Deslize:</strong> O movimento básico de avanço e recuo. O pé da frente puxa, o pé de trás acompanha arrastando ligeiramente pelo solo, mantendo sempre a distância original entre as bases. <strong>Regra de ouro: nunca cruzar as pernas</strong> — isso destrói o equilíbrio e cria a abertura para uma rasteira ou um chute direto.</li>
+</ul>
+<ul>
+<li><strong>Yang Sam Khum (ย่างสามขุม) — A Caminhada dos Três Passos:</strong> Movimentação tradicional amplamente demonstrada no Ram Muay. É um avanço seguro, protegendo os pontos vitais e preparando ataques diretos ou mudanças completas de guarda (switch stance). Cada passo é executado com intenção marcial, reposicionando o eixo do corpo.</li>
+</ul>
+<ul>
+<li><strong>Movimentação lateral (Step lateral/pivot):</strong> Deslize lateral para sair da linha de ataque do oponente, criando ângulos favoráveis para contragolpes (especialmente o chute circular vindo da diagonal).</li>
+</ul>
+<h2 id="11-golpes-do-muay-thai">11. GOLPES DO MUAY THAI</h2>
+<div class="alert alert-note"><p class="alert-title">📘 Nota</p><p><strong>Validação de termos:</strong> A nomenclatura comum em muitas escolas brasileiras difere um pouco do tailandês purista. Nesta seção, apresentamos ambas as formas — como é conhecido popularmente no Brasil e o <strong>termo correto e original em tailandês</strong> — para que o aluno domine a linguagem autêntica da arte.</p></div>
+<h3 id="socos-chok-mahd">Socos ("Chok" / "Mahd" — หมัด)</h3>
+<div class="img-container"><img src="file:///C:/Users/bruno/.gemini/antigravity-ide/brain/50a06b24-a513-4c68-87c2-ca833cd5816f/Pasted image 20260702104455.png" alt="Pasted image"></div>
+<p class="caption"><em>Os principais socos do Muay Thai: Jab (Mahd Trong), Direto (Mahd Tawat), Gancho (Mahd Wiang San) e Uppercut (Mahd Ngat).</em></p>
+<blockquote><p><strong>Nota linguística:</strong> A palavra <strong>"Chok"</strong> (ชก) é frequentemente usada no Brasil para se referir aos socos, mas na verdade significa "bater" ou "lutar" de forma genérica — é o comando que o árbitro grita para iniciar a luta ("Chok!"). O termo <strong>técnico correto</strong> para golpes com os punhos (socos) em tailandês é <strong>"Mahd"</strong> (หมัด).</p></blockquote>
+<p>Os socos no Muay Thai recebem menos ênfase que os chutes e joelhadas na pontuação tailandesa, mas são fundamentais para <strong>criar aberturas, controlar a distância e montar combinações</strong>:</p>
+<table>
+<thead><tr><th>Golpe</th><th>Tailandês</th><th>Descrição</th></tr></thead>
+<tbody>
+<tr><td><strong>Jab</strong></td><td>Mahd Trong (หมัดตรง)</td><td>Soco em linha reta com a mão da frente, rápido e seco. Usado para medir distância, cegar o oponente e iniciar combinações.</td></tr>
+<tr><td><strong>Direto</strong></td><td>Mahd Tawat (หมัดตวัด)</td><td>Soco potente com a mão de trás, com rotação total do quadril. Principal soco de potência.</td></tr>
+<tr><td><strong>Cruzado</strong></td><td>Mahd Wiang San (หมัดเหวี่ยงสั้น)</td><td>Soco em curva curta visando a lateral do queixo, a têmpora ou o fígado. Devastador na curta distância.</td></tr>
+<tr><td><strong>Uppercut</strong></td><td>Mahd Ngat (หมัดหงัด)</td><td>Soco de baixo para cima visando o queixo, passando pelo meio da guarda. Muito eficaz na saída do clinche.</td></tr>
+</tbody></table>
+<h3 id="cotoveladas-sok">Cotoveladas ("Sok" — ศอก)</h3>
+<div class="img-container"><img src="file:///C:/Users/bruno/.gemini/antigravity-ide/brain/50a06b24-a513-4c68-87c2-ca833cd5816f/cotoveladas_sok_1782956627472.png" alt="Técnicas de cotoveladas do Muay Thai (Sok)"></div>
+<p class="caption"><em>As principais cotoveladas: Sok Tee (diagonal), Sok Tad (horizontal), Sok Ngat (ascendente) e Sok Klab (giratória).</em></p>
+<p>A cotovelada é a <strong>assinatura letal do Muay Thai</strong> — o golpe que separa esta arte de todas as outras. A ponta do cotovelo é uma das partes mais duras do corpo humano, e quando usada corretamente, causa os temidos <strong>cortes profundos nos supercílios</strong> que enchem o rosto de sangue e podem encerrar a luta por interrupção médica (TKO por corte).</p>
+<table>
+<thead><tr><th>Golpe</th><th>Tailandês</th><th>Descrição</th></tr></thead>
+<tbody>
+<tr><td><strong>Sok Tee</strong></td><td>ศอกตี</td><td>Cotovelada diagonal de cima para baixo (como um machado). Visa o topo da sobrancelha e o couro cabeludo.</td></tr>
+<tr><td><strong>Sok Tad</strong></td><td>ศอกตัด</td><td>Cotovelada cruzada em linha horizontal. "Corta" a testa ou a bochecha do oponente.</td></tr>
+<tr><td><strong>Sok Ngat</strong></td><td>ศอกงัด</td><td>Cotovelada ascendente de baixo para cima (como um uppercut de cotovelo). Rasga o meio da guarda e acerta o queixo.</td></tr>
+<tr><td><strong>Sok Klab</strong></td><td>ศอกกลับ</td><td>Cotovelada giratória (spinning back elbow). Brutal e devastadora, frequentemente resulta em nocautes espetaculares. Requer timing perfeito.</td></tr>
+<tr><td><strong>Sok Sab</strong></td><td>ศอกสับ</td><td>Cotovelada descendente pura (de cima para baixo), aplicada na coroa da cabeça ou no ombro do oponente que abaixa a cabeça.</td></tr>
+<tr><td><strong>Sok Ku</strong></td><td>ศอกคู่</td><td>Dupla cotovelada simultânea — ambos cotovelos disparados ao mesmo tempo, geralmente para "esmagar" a guarda.</td></tr>
+</tbody></table>
+<h3 id="teep-empurroes-com-a-sola-do-pe">Teep: empurrões com a sola do pé (ถีบ)</h3>
+<div class="img-container"><img src="file:///C:/Users/bruno/.gemini/antigravity-ide/brain/50a06b24-a513-4c68-87c2-ca833cd5816f/teep_frontkick_1782956663017.png" alt="Técnica do Teep (chute frontal de empurrão)"></div>
+<p class="caption"><em>Execução do Teep Trong: o chute frontal de empurrão que controla a distância e desequilibra o oponente.</em></p>
+<p>O Teep é o golpe de <strong>controle de distância</strong> por excelência do Muay Thai, funcionando como o "jab das pernas". É disparado em <strong>linha reta</strong> usando a <strong>sola do pé</strong> (e não a canela como nos chutes circulares).</p>
+<table>
+<thead><tr><th>Golpe</th><th>Tailandês</th><th>Descrição</th></tr></thead>
+<tbody>
+<tr><td><strong>Teep Trong</strong></td><td>ถีบตรง</td><td>Empurrão frontal rápido visando o abdômen, o plexo solar ou a coxa, desequilibrando o oponente que avança.</td></tr>
+<tr><td><strong>Teep Kang</strong></td><td>ถีบข้าง</td><td>Teep lateral, atacando o flanco/costelas do oponente quando ele gira ou expõe o lado.</td></tr>
+<tr><td><strong>Teep Klab Lang</strong></td><td>ถีบกลับหลัง</td><td>Teep giratório (spinning back kick), disparado com o calcanhar após uma rotação de 180°. Potente mas arriscado.</td></tr>
+</tbody></table>
+<blockquote><p>O Teep não serve primariamente para nocautear, mas sim para <strong>quebrar o ritmo do oponente</strong>, <strong>dominar a distância</strong> e <strong>arruinar a base adversária</strong>. Um Teep bem encaixado no plexo solar pode tirar todo o ar dos pulmões e desmoralizar o adversário.</p></blockquote>
+<h3 id="chutes-teh">Chutes ("Teh" — เตะ)</h3>
+<div class="img-container"><img src="file:///C:/Users/bruno/.gemini/antigravity-ide/brain/50a06b24-a513-4c68-87c2-ca833cd5816f/chutes_teh_1782956646439.png" alt="Técnicas de chutes do Muay Thai (Teh)"></div>
+<p class="caption"><em>Os três chutes fundamentais: Low Kick (Teh Kha), Middle Kick (Teh Lam Toa) e High Kick (Teh Kan Kao).</em></p>
+<p>Os chutes do Muay Thai são reconhecidos mundialmente por sua <strong>capacidade destrutiva de quebrar ossos</strong>. A mecânica é fundamentalmente diferente do chute do Karate ou do Taekwondo: a perna <strong>não tem recuo</strong> (não "estala" como um chicote). Ela <strong>gira atravessando o alvo</strong> como um taco de beisebol, acertando com o <strong>meio ou o terço final do osso da tíbia (canela)</strong>, e <strong>não com o peito do pé</strong> — por isso a importância do condicionamento de canela nos treinos.</p>
+<table>
+<thead><tr><th>Golpe</th><th>Tailandês</th><th>Descrição</th></tr></thead>
+<tbody>
+<tr><td><strong>Low Kick</strong></td><td>Teh Kha (เตะขา)</td><td>Chute baixo na coxa (atinge o nervo ciático lateral) ou na panturrilha. Acumula dano progressivo que destrói a mobilidade do oponente ao longo dos rounds.</td></tr>
+<tr><td><strong>Middle Kick</strong></td><td>Teh Lam Toa (เตะลำตัว)</td><td>Chute circular devastador nas costelas e nos braços. É o <strong>chute mais pontuado</strong> no Muay Thai tradicional quando conecta limpo.</td></tr>
+<tr><td><strong>High Kick</strong></td><td>Teh Kan Kao (เตะคางเก้า)</td><td>Chute na linha do pescoço ou da cabeça. Visa o nocaute traumático fulminante. Exige flexibilidade e timing perfeitos.</td></tr>
+<tr><td><strong>Question Mark Kick</strong></td><td>Teh Klap (เตะกลับ)</td><td>Chute que inicia como um middle kick e muda a trajetória no último instante para acertar a cabeça, "enganando" a leitura do oponente.</td></tr>
+</tbody></table>
+<h3 id="joelhadas-khao">Joelhadas ("Khao" — เข่า)</h3>
+<div class="img-container"><img src="file:///C:/Users/bruno/.gemini/antigravity-ide/brain/50a06b24-a513-4c68-87c2-ca833cd5816f/joelhadas_khao_1782956655866.png" alt="Técnicas de joelhadas do Muay Thai (Khao)"></div>
+<p class="caption"><em>Joelhadas fundamentais: Khao Trong (frontal), Khao Loy (voadora) e Khao Khong (curva lateral no clinche).</em></p>
+<p>As joelhadas são uma das armas mais devastadoras do arsenal do Nak Muay, geralmente combinadas com a posição agarrada (clinche), mas também usadas em distância longa como golpes surpresa.</p>
+<table>
+<thead><tr><th>Golpe</th><th>Tailandês</th><th>Descrição</th></tr></thead>
+<tbody>
+<tr><td><strong>Khao Trong</strong></td><td>เข่าตรง</td><td>Joelhada frontal em linha reta visando o estômago, o plexo solar ou o fígado. Golpe fundamental do clinche.</td></tr>
+<tr><td><strong>Khao Tone</strong></td><td>เข่าโทน</td><td>Joelhada impulsionada — o lutador dá um passo largo à frente e dispara a joelhada com embalo, gerando potência explosiva.</td></tr>
+<tr><td><strong>Khao Loy</strong></td><td>เข่าลอย</td><td>Joelhada voadora (<em>flying knee</em>). O lutador salta impulsionando o joelho em direção ao rosto do adversário. Uma das armas mais espetaculares e temidas do esporte.</td></tr>
+<tr><td><strong>Khao Khong</strong></td><td>เข่าโค้ง</td><td>Joelhada em curva/diagonal que acerta a costela lateral do adversário. Extremamente usada no clinche quando as frentes dos atletas estão coladas.</td></tr>
+<tr><td><strong>Khao Lod</strong></td><td>เข่าลอด</td><td>Joelhada que "entra por baixo" dos braços do adversário no clinche, atingindo o fígado ou as costelas flutuantes.</td></tr>
+</tbody></table>
+<h3 id="clinche-plam">Clinche ("Plam" — ปล้ำ)</h3>
+<div class="img-container"><img src="file:///C:/Users/bruno/.gemini/antigravity-ide/brain/50a06b24-a513-4c68-87c2-ca833cd5816f/clinche_plam_1782956670457.png" alt="Técnica de clinche do Muay Thai (Plam)"></div>
+<p class="caption"><em>O clinche do Muay Thai: pegada dupla de nuca (Double Collar Tie), controle postural e joelhada no corpo.</em></p>
+<p>O clinche é onde, na Tailândia, se diz que <strong>"meninos são separados dos homens"</strong>. O <em>Plam</em> (ปล้ำ) é a fase de luta agarrada em pé — e, diferente do clinche do Boxe (onde o objetivo é "amarrar" a luta até o árbitro separar), o clinche do Muay Thai é uma <strong>"guerra de posição"</strong> extremamente técnica e brutal.</p>
+<p><strong>O que acontece no clinche:</strong></p>
+<ul>
+<li>Os lutadores buscam esgrimar os braços e conquistar a posição dominante: a <strong>pegada dupla de nuca</strong> (<em>Double Collar Tie</em>) — ambas as mãos entrelaçadas atrás da cabeça/pescoço do oponente.</li>
+<li>A partir dessa posição, o lutador dominante <strong>puxa a cabeça do adversário para baixo</strong>, quebrando sua postura e seu equilíbrio, enquanto dispara:</li>
+<li class="sub-item"><strong>Joelhadas</strong> nas costelas, no fígado e no plexo solar.</li>
+<li class="sub-item"><strong>Cotoveladas</strong> na têmpora e no supercílio quando as cabeças se aproximam.</li>
+<li class="sub-item"><strong>Rasteiras e quedas</strong> (sweeps) — desequilíbrios que jogam o adversário de costas no tatame, pontuando significativamente.</li>
+</ul>
+<p><strong>Fundamentos do clinche:</strong></p>
+<table>
+<thead><tr><th>Conceito</th><th>Descrição</th></tr></thead>
+<tbody>
+<tr><td><strong>Controle de nuca</strong></td><td>Quem controla a nuca, controla a luta. Puxe a cabeça do oponente para baixo e para o seu peito.</td></tr>
+<tr><td><strong>Quadril encaixado</strong></td><td>Mantenha o quadril colado ao do oponente para impedir que ele ganhe distância para joelhadas ou chutes.</td></tr>
+<tr><td><strong>Braços internos</strong></td><td>Posicionar seus braços por dentro dos braços do oponente garante vantagem posicional e facilita a conquista da nuca.</td></tr>
+<tr><td><strong>Peso e balanço</strong></td><td>Use seu peso corporal para cansar o adversário, girando-o e fazendo-o carregar você. A exaustão no clinche destrói rounds inteiros.</td></tr>
+</tbody></table>
+<h2 class="encerramento" id="encerramento">ENCERRAMENTO</h2>
+<div class="alert alert-tip"><p class="alert-title">💡 Dica</p><p><strong>Foco do Aluno Thaifight:</strong> O verdadeiro Nak Muay se molda nas repetições. A leitura desta apostila <strong>não substitui</strong> o chão do tatame, o suor na camisa e as orientações diretas do seu instrutor e do seu Mestre. Retorne a este documento periodicamente para reforçar sua base teórica, aprimorar a pronúncia dos termos em tailandês e jamais esquecer das origens guerreiras que pavimentam o esporte que você escolheu abraçar.</p><p></p><p>O Muay Thai exige dedicação total: corpo, mente e espírito. Treine com honra, lute com respeito e carregue a bandeira da Thaifight com orgulho.</p></div>
+<p><strong>© Equipe Thaifight</strong> — <em>Preservando a Tradição e o Verdadeiro Muay Thai.</em></p>
+<p class="caption"><em>Material desenvolvido para uso exclusivo dos alunos da Equipe Thaifight. Reprodução não autorizada é proibida.</em></p>
+
+</body>
+</html>
