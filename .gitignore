@@ -1,0 +1,5 @@
+node_modules/
+
+# Arquivos gerados por `npm run gerar`
+apostila_muay_thai_completa.html
+Apostila_MuayThai_Thaifight_FINAL.pdf

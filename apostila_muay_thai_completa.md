@@ -1,7 +1,7 @@
 ﻿# APOSTILA COMPLETA DE MUAY THAI
 ## Equipe Thaifight — A Arte das 8 Armas
 
-<div align="center"><br><img src="capa_thaifight.png" alt="Logotipo Oficial - Equipe Thaifight" width="500"><br><br></div>
+<div align="center"><br><img src="imagens/capa_thaifight.png" alt="Logotipo Oficial - Equipe Thaifight" width="500"><br><br></div>
 
 > *"O respeito é a base da arte marcial. Que sua jornada no Muay Thai seja repleta de aprendizado, disciplina e evolução!"*
 
@@ -115,7 +115,7 @@ Com o passar dos séculos, o Muay Boran transitou dos campos de batalha sangrent
 * **Rei Naresuan, o Grande (1590–1605):** Guerreiro lendário que libertou o Sião do domínio birmanês. Incentivou o treino militar de Muay Boran entre todos os seus soldados, tornando-o obrigatório no exército real.
 * **Phra Chao Sua — O "Rei Tigre" (1703–1709):** Tão apaixonado pela arte que disfarçava-se de homem comum para lutar em feiras de vilarejos e testar suas habilidades contra campeões locais, sem revelar sua identidade real.
 
-![Nai Khanom Tom — O Pai do Muay Thai](nai_khanom_tom_1782956743864.png)
+![Nai Khanom Tom — O Pai do Muay Thai](imagens/nai_khanom_tom.png)
 *Ilustração de Nai Khanom Tom, herói nacional e pai do Muay Thai, em sua lendária vitória de 1774.*
 
 O herói nacional mais reverenciado do Muay Thai é **Nai Khanom Tom** (นายขนมต้ม). Em **1767**, durante a devastadora invasão birmanesa à antiga capital **Ayutthaya**, ele foi capturado junto a milhares de prisioneiros siameses. Em **1774**, durante o festival de Hongsawadi, o rei birmanês Hsinbyushin ordenou um torneio de combate. Nai Khanom Tom pediu para lutar e **derrotou consecutivamente 10 dos melhores lutadores birmaneses sem intervalo de descanso**. O rei da Birmânia, impressionado, declarou: *"Cada parte do corpo dos siameses é envenenada de armas. Mesmo com as mãos nuas, ele pode derrotar dez homens."* Sua vitória garantiu sua liberdade e a de seus companheiros.
@@ -176,7 +176,7 @@ Iniciar no Muay Thai pode ser intimidador e fisicamente exigente. Muitos alunos 
 
 ## 5. EQUIPAMENTOS E ROUPAS PARA MUAY THAI
 
-![Equipamentos essenciais para o treino de Muay Thai](equipamentos_muaythai_1782956698996.png)
+![Equipamentos essenciais para o treino de Muay Thai](imagens/equipamentos_muaythai.png)
 *Conjunto dos principais equipamentos utilizados no treino de Muay Thai.*
 
 ### Roupas do Muay Thai
@@ -228,7 +228,7 @@ A **atadura elástica** (ou bandagem) de **3 a 5 metros** é um dos itens mais i
 
 ## 6. TREINO
 
-![Sessão de treino com paos (Thai Pads) em academia tradicional](treino_pads_1782956734694.png)
+![Sessão de treino com paos (Thai Pads) em academia tradicional](imagens/treino_pads.png)
 *Treinador segurando os paos (aparadores) enquanto o atleta executa o chute circular com potência total — a essência do treino tailandês.*
 
 Um treino tradicional de Muay Thai costuma ser extremamente intenso, com duração de **1,5 a 2 horas** por sessão. Na Tailândia, os atletas profissionais treinam **duas vezes por dia** (manhã e tarde), seis dias por semana. Abaixo, a estrutura típica de uma sessão completa:
@@ -256,7 +256,7 @@ Um treino tradicional de Muay Thai costuma ser extremamente intenso, com duraç�
 
 ### O ringue
 
-![Ringue tradicional de Muay Thai em estádio tailandês](ringue_muaythai_1782956707128.png)
+![Ringue tradicional de Muay Thai em estádio tailandês](imagens/ringue_muaythai.png)
 *Ringue oficial de Muay Thai em estádio na Tailândia — elevado, com 4 cordas e cantos vermelho e azul.*
 
 O ringue oficial **não tem as medidas cravadas em 10m x 10m**, como se popularizou erroneamente em alguns materiais didáticos antigos no Brasil. As dimensões oficiais são:
@@ -306,7 +306,7 @@ O árbitro central utiliza comandos curtos em tailandês durante a luta:
 
 ### Wai Kru
 
-![Lutador executando o Wai Kru Ram Muay com o Mongkon na cabeça](waikru_mongkon_1782956690921.png)
+![Lutador executando o Wai Kru Ram Muay com o Mongkon na cabeça](imagens/waikru_mongkon.png)
 *Nak Muay ajoelhado em reverência durante o Wai Kru, portando o Mongkon sagrado e o Prajied nos braços.*
 
 "Wai" (ไหว้) é a reverência tradicional tailandesa — juntar as palmas das mãos em posição de oração à frente do rosto. "Kru" (ครู) significa professor ou mestre. O **Wai Kru** é o ritual sagrado de reverência realizado no ringue antes de toda luta, onde o lutador homenageia:
@@ -333,7 +333,7 @@ A dança serve para selar e proteger o ringue, homenagear a escola, o campo de t
 
 ## 8. GRADUAÇÃO NO MUAY THAI
 
-![Pasted image](Pasted%20image%2020260702084827.png)
+![Pasted image](imagens/graduacao_prajied.png)
 *Sistema de cores do Prajied (Kruang) utilizado para graduação no Muay Thai ocidentalizado.*
 
 ### Ponto fundamental sobre graduação
@@ -477,7 +477,7 @@ Utilizados na contagem de exercícios, flexões, repetições e rounds durante o
 
 ### Bases e posturas (Jot Muay / จดมวย)
 
-![Postura de guarda correta do Muay Thai (Jot Muay)](base_guarda_1782956715497.png)
+![Postura de guarda correta do Muay Thai (Jot Muay)](imagens/base_guarda.png)
 *Posição de guarda (Jot Muay): tronco ereto, mãos na altura dos olhos, cotovelos protegendo costelas, queixo travado no peito.*
 
 No Muay Thai tradicional, a postura exige que o **tronco fique ereto**, diferentemente do boxe inglês, onde o lutador esconde o queixo curvando excessivamente os ombros para frente. Essa verticalidade é necessária porque:
@@ -512,7 +512,7 @@ A "dança dos pés" do Muay Thai é **menos saltitante** que a do Karate e **men
 
 ### Socos ("Chok" / "Mahd" — หมัด)
 
-![Pasted image](Pasted%20image%2020260702104455.png)
+![Pasted image](imagens/socos_mahd.png)
 *Os principais socos do Muay Thai: Jab (Mahd Trong), Direto (Mahd Tawat), Gancho (Mahd Wiang San) e Uppercut (Mahd Ngat).*
 
 > **Nota linguística:** A palavra **"Chok"** (ชก) é frequentemente usada no Brasil para se referir aos socos, mas na verdade significa "bater" ou "lutar" de forma genérica — é o comando que o árbitro grita para iniciar a luta ("Chok!"). O termo **técnico correto** para golpes com os punhos (socos) em tailandês é **"Mahd"** (หมัด).
@@ -529,7 +529,7 @@ Os socos no Muay Thai recebem menos ênfase que os chutes e joelhadas na pontua�
 
 ### Cotoveladas ("Sok" — ศอก)
 
-![Técnicas de cotoveladas do Muay Thai (Sok)](cotoveladas_sok_1782956627472.png)
+![Técnicas de cotoveladas do Muay Thai (Sok)](imagens/cotoveladas_sok.png)
 *As principais cotoveladas: Sok Tee (diagonal), Sok Tad (horizontal), Sok Ngat (ascendente) e Sok Klab (giratória).*
 
 A cotovelada é a **assinatura letal do Muay Thai** — o golpe que separa esta arte de todas as outras. A ponta do cotovelo é uma das partes mais duras do corpo humano, e quando usada corretamente, causa os temidos **cortes profundos nos supercílios** que enchem o rosto de sangue e podem encerrar a luta por interrupção médica (TKO por corte).
@@ -545,7 +545,7 @@ A cotovelada é a **assinatura letal do Muay Thai** — o golpe que separa esta 
 
 ### Teep: empurrões com a sola do pé (ถีบ)
 
-![Técnica do Teep (chute frontal de empurrão)](teep_frontkick_1782956663017.png)
+![Técnica do Teep (chute frontal de empurrão)](imagens/teep_frontkick.png)
 *Execução do Teep Trong: o chute frontal de empurrão que controla a distância e desequilibra o oponente.*
 
 O Teep é o golpe de **controle de distância** por excelência do Muay Thai, funcionando como o "jab das pernas". É disparado em **linha reta** usando a **sola do pé** (e não a canela como nos chutes circulares).
@@ -560,7 +560,7 @@ O Teep é o golpe de **controle de distância** por excelência do Muay Thai, fu
 
 ### Chutes ("Teh" — เตะ)
 
-![Técnicas de chutes do Muay Thai (Teh)](chutes_teh_1782956646439.png)
+![Técnicas de chutes do Muay Thai (Teh)](imagens/chutes_teh.png)
 *Os três chutes fundamentais: Low Kick (Teh Kha), Middle Kick (Teh Lam Toa) e High Kick (Teh Kan Kao).*
 
 Os chutes do Muay Thai são reconhecidos mundialmente por sua **capacidade destrutiva de quebrar ossos**. A mecânica é fundamentalmente diferente do chute do Karate ou do Taekwondo: a perna **não tem recuo** (não "estala" como um chicote). Ela **gira atravessando o alvo** como um taco de beisebol, acertando com o **meio ou o terço final do osso da tíbia (canela)**, e **não com o peito do pé** — por isso a importância do condicionamento de canela nos treinos.
@@ -574,7 +574,7 @@ Os chutes do Muay Thai são reconhecidos mundialmente por sua **capacidade destr
 
 ### Joelhadas ("Khao" — เข่า)
 
-![Técnicas de joelhadas do Muay Thai (Khao)](joelhadas_khao_1782956655866.png)
+![Técnicas de joelhadas do Muay Thai (Khao)](imagens/joelhadas_khao.png)
 *Joelhadas fundamentais: Khao Trong (frontal), Khao Loy (voadora) e Khao Khong (curva lateral no clinche).*
 
 As joelhadas são uma das armas mais devastadoras do arsenal do Nak Muay, geralmente combinadas com a posição agarrada (clinche), mas também usadas em distância longa como golpes surpresa.
@@ -589,7 +589,7 @@ As joelhadas são uma das armas mais devastadoras do arsenal do Nak Muay, geralm
 
 ### Clinche ("Plam" — ปล้ำ)
 
-![Técnica de clinche do Muay Thai (Plam)](clinche_plam_1782956670457.png)
+![Técnica de clinche do Muay Thai (Plam)](imagens/clinche_plam.png)
 *O clinche do Muay Thai: pegada dupla de nuca (Double Collar Tie), controle postural e joelhada no corpo.*
 
 O clinche é onde, na Tailândia, se diz que **"meninos são separados dos homens"**. O *Plam* (ปล้ำ) é a fase de luta agarrada em pé — e, diferente do clinche do Boxe (onde o objetivo é "amarrar" a luta até o árbitro separar), o clinche do Muay Thai é uma **"guerra de posição"** extremamente técnica e brutal.
