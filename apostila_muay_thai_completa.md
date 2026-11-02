@@ -91,7 +91,7 @@ O Muay Thai carrega um forte código de honra e conduta que atravessa séculos. 
 5. **Cultivar a paciência e a humildade,** independentemente do seu nível de habilidade ou do número de vitórias. O Nak Muay que se acha invencível está prestes a ser humilhado.
 6. **Zelar pela higiene pessoal e do seu equipamento,** respeitando os colegas de treino: unhas das mãos e dos pés cortadas, roupas limpas, equipamento higienizado.
 7. **Honrar a sua equipe (Camp) e a bandeira do Muay Thai em qualquer situação,** seja em competições, seminários, encontros sociais ou no dia a dia.
-8. **Não desistir perante a dor ou a exaustão.** O Muay Thai forja o espírito indomável (*Jai Dee* — จัยดี — "coração forte"). A dor é temporária, a desistência é permanente.
+8. **Não desistir perante a dor ou a exaustão.** O Muay Thai forja o espírito indomável (*Jai Su* — ใจสู้ — "coração que luta", espírito de luta). A dor é temporária, a desistência é permanente.
 
 ---
 
@@ -370,34 +370,44 @@ O sistema mais difundido no Brasil divide as graduações em **cores puras e pon
 
 ### Escala número 2 — Sistema Khan (WMC / IFMA / Kru Muay Thai Association)
 
-Para unificar a educação marcial internacionalmente, a **Kru Muay Thai Association** (vinculada ao governo tailandês) e a **WMC (World Muaythai Council)** estruturaram o sistema de **15 graus (Khans)** usando cores no Prajied para certificar praticantes, instrutores e mestres globalmente:
+Para unificar a educação marcial internacionalmente, a **Kru Muay Thai Association** (vinculada ao governo tailandês) e a **WMC (World Muaythai Council)** estruturaram o sistema de **16 graus (Khans)** usando cores no Prajied para certificar praticantes, instrutores e mestres globalmente. Cada grau tem um **tempo mínimo de permanência** antes do exame seguinte:
 
-| Khan  | Cor                                    | Categoria                   |
-| ----- | -------------------------------------- | --------------------------- |
-| 1–4   | Branco, Branco-Amarelo, Amarelo, Verde | Praticante iniciante        |
-| 5–7   | Verde-branco,  Azul, Azul-Branco       | Praticante intermediário    |
-| 7–10  | Marrom, Marrom-Branco, Vermelho        | Praticante avançado         |
-| 11    | Vermelho-Branco                        | Instrutor assistente        |
-| 12–13 | Preto, Preto-Branco                    | **Kru (Professor)**         |
-| 14    | Prata                                  | **Ajarn (Mestre)**          |
-| 15    | Ouro                                   | **Ajarn Yai (Grão-Mestre)** |
-| 16    | Ouro-branco                            | Grão-Nestre de Honra        |
+| Khan | Prajied | Experiência | Tempo mínimo |
+|------|---------|-------------|--------------|
+| 1º Khan Nueng | Branco | Iniciante | 3 meses |
+| 2º Khan Song | Amarelo | Iniciante | 3 meses |
+| 3º Khan Sam | Amarelo e Branco | Iniciante | 3 meses |
+| 4º Khan Sih | Verde | Iniciante | 3 meses |
+| 5º Khan Hah | Verde e Branco | Intermediário | 6 meses |
+| 6º Khan Hok | Azul | Intermediário | 6 meses |
+| 7º Khan Jed | Azul e Branco | Intermediário | 6 meses |
+| 8º Khan Pad | Marrom | Avançado | 6 meses |
+| 9º Khan Kaoh | Marrom e Branco | Avançado | 6 meses |
+| 10º Khan Sib | Vermelho | Avançado | 6 meses |
+| 11º Khan Sib Ed | Vermelho e Branco | Instrutor em Treinamento (*Kru Fueng Sorn*) | 12 meses — idade mínima 18 anos |
+| 12º Khan Sib Song | Preto | Instrutor (*Kru Puh Chuay*) | 24 meses — idade mínima 20 anos |
+| 13º Khan Sib Sam | Preto e Branco | Professor (**Kru**) | 36 meses — idade mínima 22 anos |
+| 14º Khan Sib Sih | Prata | Mestre (**Ajarn**) | Nomeado internacionalmente |
+| 15º Khan Sib Hah | Ouro | Grão-Mestre (**Ajarn Yai**) | Nomeado internacionalmente |
+| 16º Khan Sib Hok | Ouro e Prata | Grão-Mestre Honorário (*Po Ra Ma Jarn*) | Nomeado internacionalmente |
 
 ### Instrutores, professores e mestres
 
 Na estrutura tradicional tailandesa, as patentes são títulos sagrados chancelados após décadas de dedicação ao esporte:
 
-* **Kru (ครู) — Professor/Instrutor:** Pessoa capacitada a ensinar e transmitir o conhecimento da arte. No sistema Khan, corresponde aos graus 12 a 13. É o título mais comum para treinadores de academia.
+* **Kru (ครู) — Professor/Instrutor:** Pessoa capacitada a ensinar e transmitir o conhecimento da arte. No sistema Khan, a formação de instrutor vai do 11º Khan (*Kru Fueng Sorn*, instrutor em treinamento) ao 12º (*Kru Puh Chuay*, instrutor), e o título de **Kru** corresponde ao 13º Khan. É o título mais comum para treinadores de academia.
 
 * **Ajarn (อาจารย์) — Mestre Pleno:** Treinador sênior de vasta experiência e conhecimento. A palavra vem do sânscrito *Acharya*, que significa "mestre erudito" ou "aquele que ensina pelo exemplo". Corresponde ao Khan 14.
 
-* **Ajarn Yai (อาจารย์ใหญ่) — Grão-Mestre:** O título mais elevado, reservado ao mestre supremo de uma linhagem. É uma honraria concedida por mérito e reconhecimento da comunidade marcial. Corresponde ao Khan 15 (Prajied Ouro/Dourado).
+* **Ajarn Yai (อาจารย์ใหญ่) — Grão-Mestre:** O título mais elevado, reservado ao mestre supremo de uma linhagem. É uma honraria concedida por mérito e reconhecimento da comunidade marcial. Corresponde ao Khan 15 (Prajied Ouro).
+
+* **Po Ra Ma Jarn — Grão-Mestre Honorário:** Título honorífico máximo do sistema Khan, concedido por nomeação internacional. Corresponde ao Khan 16 (Prajied Ouro e Prata).
 
 ### Como acontece a graduação
 
 No Brasil e no mundo ocidentalizado, as equipes realizam **exames de avaliação semestrais ou anuais**. A aprovação depende de critérios rigorosos que incluem:
 
-* **Tempo mínimo de treino** na graduação atual (geralmente 6 meses a 1 ano).
+* **Tempo mínimo de treino** na graduação atual (no sistema Khan, de 3 meses nos graus iniciais a 36 meses no 13º Khan — ver tabela acima).
 * **Frequência** regular nos treinos (muitas academias exigem mínimo de 3x por semana).
 * **Avaliação contínua** do comportamento, respeito e disciplina ao longo do período.
 * **Aprovação do Kru responsável** — que pode recusar a participação de alunos que considere não estarem prontos.
@@ -439,7 +449,8 @@ O exame costuma ser um dos momentos mais **desafiadores e marcantes** na vida do
 | **Muay Tae** | มวยเตะ | Estilo especialista em chutes |
 | **Muay Sok** | มวยศอก | Estilo especialista em cotoveladas |
 | **Muay Pam** | มวยปล้ำ | Estilo especialista em clinche |
-| **Jai Dee** | จัยดี | "Coração forte" — ter coragem e determinação |
+| **Jai Su** | ใจสู้ | "Coração que luta" — espírito de luta, coragem e determinação |
+| **Jai Dee** | ใจดี | "Bom coração" — pessoa gentil, generosa |
 | **Kard Chuek** | คาดเชือก | Lutas com cordas de cânhamo nas mãos (antigo) |
 
 ### Cumprimentos em tailandês

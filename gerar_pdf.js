@@ -4,7 +4,7 @@
  * Converte `apostila_muay_thai_completa.md` em PDF A4 (layout próximo da ABNT):
  *   1. Converte o Markdown em HTML (conversor próprio, com suporte a alertas [!NOTE] etc.).
  *   2. Gera o PDF com o Puppeteer (Chromium headless).
- *   3. Lê o PDF gerado, descobre em que página cada capítulo caiu e gera o PDF de novo
+ *   3. Lê o PDF gerado, descobre em que página cada capítulo e subtítulo caiu e gera o PDF de novo
  *      com o sumário preenchido com as páginas reais.
  *   4. Numera as páginas com o pdf-lib (a capa fica sem número).
  *
@@ -75,8 +75,20 @@ const ALERT_LABELS = {
 /**
  * @param {string} text Markdown
  * @param {Object<string, number>} pageMap id do capítulo -> página (vazio na 1ª passada)
- * @returns {{html: string, chapters: {id: string, title: string}[]}}
+ * @returns {{html: string, chapters: Chapter[]}}
+ *
+ * @typedef {{id: string, title: string, heading: string|null}} TocSub
+ *   Subitem do sumário. `heading` é o título ### correspondente (ou null: usa a página do capítulo).
+ * @typedef {{id: string, title: string, subs: TocSub[]}} Chapter
  */
+/** Chave de comparação de títulos: só letras sem acento e números, em maiúsculas. */
+function headingKey(text) {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
+/** Chave do subitem no mapa de páginas (dois subitens podem apontar para o mesmo título). */
+const subKey = (chapter, sub) => `${chapter.id}::${sub.title}`;
+
 function mdToHtml(text, pageMap) {
   let html = '';
   const lines = text.split('\n');
@@ -86,6 +98,9 @@ function mdToHtml(text, pageMap) {
   let blockquote = null;      // conteúdo acumulado do blockquote, ou null
   let isFirstH2 = true;
   let skippingSumarioTable = false;
+  const tableSubs = {};       // nº do capítulo -> subitens listados na tabela de sumário do .md
+  let tableChapter = 0;
+  const subheadings = [];     // títulos ### com o capítulo a que pertencem
 
   function flushBlockquote() {
     if (blockquote === null) return;
@@ -130,9 +145,18 @@ function mdToHtml(text, pageMap) {
       continue;
     }
 
-    // A tabela de sumário escrita no .md é substituída pelo sumário gerado automaticamente
+    // A tabela de sumário do .md não é impressa como tabela: dela vêm só os subitens
+    // ("— ...") de cada capítulo. Os capítulos e as páginas são gerados automaticamente.
     if (skippingSumarioTable) {
-      if (line.startsWith('|') || line.trim() === '') continue;
+      if (line.startsWith('|')) {
+        const [num, text = ''] = splitRow(line);
+        if (/^\d+$/.test(num)) tableChapter = Number(num);
+        else if (tableChapter && /^[—–-]\s*/.test(text)) {
+          (tableSubs[tableChapter] ??= []).push(text.replace(/^[—–-]\s*/, ''));
+        }
+        continue;
+      }
+      if (line.trim() === '') continue;
       skippingSumarioTable = false;
     }
 
@@ -165,12 +189,13 @@ function mdToHtml(text, pageMap) {
         html += `<h2 class="sumario-title" id="${id}">${processInline(txt)}</h2>\n<!--SUMARIO-->\n`;
         skippingSumarioTable = true;
       } else if (level === 2) {
-        if (!FORA_DO_SUMARIO.has(txt)) chapters.push({ id, title: txt });
+        if (!FORA_DO_SUMARIO.has(txt)) chapters.push({ id, title: txt, subs: [] });
         const cls = txt === 'ENCERRAMENTO' ? ' class="encerramento"' : '';
         html += `<h2${cls} id="${id}">${processInline(txt)}</h2>\n`;
       } else if (level === 1) {
         html += `<h1>${processInline(txt)}</h1>\n`;
       } else {
+        if (level === 3 && chapters.length) subheadings.push({ chapter: chapters.length - 1, id, title: txt });
         html += `<h${level} id="${id}">${processInline(txt)}</h${level}>\n`;
       }
       continue;
@@ -215,12 +240,23 @@ function mdToHtml(text, pageMap) {
   }
   flushBlockquote(); closeAll();
 
-  const toc = '<div class="toc-container">\n' + chapters.map(c => `
-  <div class="toc-item">
-    <a href="#${c.id}" class="toc-link">${processInline(c.title)}</a>
+  // Liga cada subitem da tabela de sumário ao título ### do mesmo capítulo que começa com o mesmo texto
+  chapters.forEach((c, k) => {
+    for (const title of tableSubs[k + 1] ?? []) {
+      const h = subheadings.find(sh => sh.chapter === k && headingKey(sh.title).startsWith(headingKey(title)));
+      c.subs.push(h ? { id: h.id, title, heading: h.title } : { id: c.id, title, heading: null });
+    }
+  });
+
+  const tocRow = (cls, id, title, key) => `
+  <div class="toc-item${cls}">
+    <a href="#${id}" class="toc-link">${processInline(title)}</a>
     <span class="toc-dots"></span>
-    <span class="toc-page">${pageMap[c.id] ?? '00'}</span>
-  </div>`).join('\n') + '\n</div>\n';
+    <span class="toc-page">${pageMap[key] ?? '00'}</span>
+  </div>`;
+  const toc = '<div class="toc-container">' + chapters.map(c =>
+    tocRow('', c.id, c.title, c.id) + c.subs.map(sub => tocRow(' toc-sub', sub.id, '— ' + sub.title, subKey(c, sub))).join('')
+  ).join('\n') + '\n</div>\n';
 
   return { html: html.replace('<!--SUMARIO-->', toc), chapters };
 }
@@ -252,6 +288,9 @@ const CSS = `
   .toc-link { color: #1a1a1a; text-decoration: none; font-weight: bold; font-size: 12pt; }
   .toc-dots { flex-grow: 1; border-bottom: 1.5pt dotted #999; margin: 0 10px; position: relative; top: -3pt; }
   .toc-page { color: #1a1a1a; font-weight: bold; font-size: 12pt; }
+  .toc-sub { margin: 0 0 3pt 14pt; }
+  .toc-sub .toc-link, .toc-sub .toc-page { font-weight: normal; font-size: 10.5pt; }
+  .toc-sub .toc-dots { border-bottom-width: 1pt; }
 
   /* ===== TÍTULOS ===== */
   h2 { font-size: 16pt; font-weight: bold; color: #c35000; border-bottom: 2.5pt solid #c35000; padding-bottom: 4pt; margin-top: 18pt; margin-bottom: 10pt; break-before: page; break-after: avoid; }
@@ -268,7 +307,7 @@ const CSS = `
   table { width: 100%; border-collapse: collapse; margin: 10pt 0 14pt 0; font-size: 10.5pt; break-inside: avoid; }
   thead { background-color: #c35000; color: white; }
   th { padding: 6pt 8pt; text-align: left; font-weight: bold; border: 1pt solid #a04000; }
-  td { padding: 5pt 8pt; border: 1pt solid #ddd; vertical-align: top; }
+  td { padding: 5pt 8pt; border: 1pt solid #ddd; vertical-align: top; text-align: left; hyphens: manual; -webkit-hyphens: manual; }
   tbody tr:nth-child(even) { background-color: #faf5f0; }
 
   /* ===== LISTAS ===== */
@@ -328,29 +367,40 @@ async function renderPdf(browser, html) {
   return Buffer.from(pdf);
 }
 
-const normalize = s => s.normalize('NFC').toUpperCase().replace(/[\s­-]/g, '');
-
-/** Descobre a página (1 = capa) em que cada capítulo começa. */
-async function findChapterPages(pdfBytes, chapters) {
+/**
+ * Descobre a página (1 = capa) de cada capítulo e de cada subitem do sumário.
+ * Considera só o texto dos títulos (fonte >= 13pt), para não confundir com o corpo do texto.
+ * @param {Chapter[]} chapters
+ * @returns {Promise<Object<string, number>>} chave (id do capítulo ou subKey) -> página
+ */
+async function findPages(pdfBytes, chapters) {
   const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
   const task = pdfjs.getDocument({ data: new Uint8Array(pdfBytes), verbosity: 0 });
   const doc = await task.promise;
-  const texts = [];
+  const headings = [];
   for (let n = 1; n <= doc.numPages; n++) {
     const content = await (await doc.getPage(n)).getTextContent();
-    texts.push(normalize(content.items.map(it => it.str).join('')));
+    const big = content.items.filter(it => Math.hypot(it.transform[2], it.transform[3]) >= 12.9);
+    headings.push(headingKey(big.map(it => it.str).join('')));
   }
   await task.destroy();
 
-  // Os títulos também aparecem no próprio sumário: procura só depois da página dele.
-  const tocPage = texts.findIndex(t => t.includes(normalize('SUMÁRIO')));
+  // O título do sumário (18pt) também é grande: procura só depois da página dele.
   const pageMap = {};
-  let from = tocPage + 1;
+  let from = headings.findIndex(t => t.includes(headingKey('SUMÁRIO'))) + 1;
   for (const c of chapters) {
-    const idx = texts.findIndex((t, k) => k >= from && t.includes(normalize(c.title)));
+    const idx = headings.findIndex((t, k) => k >= from && t.includes(headingKey(c.title)));
     if (idx === -1) throw new Error(`Capítulo não encontrado no PDF: "${c.title}"`);
     pageMap[c.id] = idx + 1;
     from = idx;
+    let subFrom = idx;
+    for (const sub of c.subs) {
+      if (!sub.heading) { pageMap[subKey(c, sub)] = idx + 1; continue; }
+      const sIdx = headings.findIndex((t, k) => k >= subFrom && t.includes(headingKey(sub.heading)));
+      if (sIdx === -1) throw new Error(`Subtítulo não encontrado no PDF: "${sub.heading}"`);
+      pageMap[subKey(c, sub)] = sIdx + 1;
+      subFrom = sIdx;
+    }
   }
   return pageMap;
 }
@@ -389,16 +439,22 @@ async function main() {
     console.log('1/3 Gerando PDF provisório para medir as páginas...');
     const first = buildHtml(md, {});
     const draft = await renderPdf(browser, first.html);
-    const pageMap = await findChapterPages(draft, first.chapters);
-    first.chapters.forEach(c => console.log(`    p. ${String(pageMap[c.id]).padStart(2)}  ${c.title}`));
+    const pageMap = await findPages(draft, first.chapters);
+    for (const c of first.chapters) {
+      console.log(`    p. ${String(pageMap[c.id]).padStart(2)}  ${c.title}`);
+      for (const sub of c.subs) {
+        const aviso = sub.heading ? '' : '  (sem subtítulo ### correspondente: usa a página do capítulo)';
+        console.log(`    p. ${String(pageMap[subKey(c, sub)]).padStart(2)}     — ${sub.title}${aviso}`);
+      }
+    }
 
     console.log('2/3 Gerando PDF final com o sumário preenchido...');
     const final = await renderPdf(browser, buildHtml(md, pageMap).html);
 
     // Confere se o sumário não mudou a paginação
-    const check = await findChapterPages(final, first.chapters);
-    const diff = first.chapters.filter(c => check[c.id] !== pageMap[c.id]);
-    if (diff.length) console.warn('    AVISO: paginação mudou para:', diff.map(c => c.title).join(', '));
+    const check = await findPages(final, first.chapters);
+    const diff = Object.keys(pageMap).filter(k => check[k] !== pageMap[k]);
+    if (diff.length) console.warn('    AVISO: a paginação mudou depois de preencher o sumário:', diff.join(', '));
 
     console.log('3/3 Numerando as páginas...');
     fs.writeFileSync(PDF_FILE, await addPageNumbers(final));
