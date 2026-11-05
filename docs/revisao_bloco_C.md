@@ -1,8 +1,8 @@
 # Revisão de veracidade — Bloco C
 
 Avaliação das afirmações da apostila (`apostila_muay_thai_completa.md`) que precisavam de checagem.
-Pesquisa feita em novembro de 2026. **Nenhuma correção de texto foi aplicada ainda**: este documento
-serve para o Kru e a equipe decidirem o que muda.
+Pesquisa feita em novembro de 2026. As correções que não dependiam do Kru já foram aplicadas
+na apostila (ver "Situação" no fim). As demais aguardam a revisão do Kru e da equipe.
 
 **Legenda:**
 ✅ confirmado · ⚠️ ajustar (parcialmente correto ou impreciso) · ❌ incorreto · ❓ não foi possível confirmar
@@ -78,6 +78,17 @@ serve para o Kru e a equipe decidirem o que muda.
 - **Ajustar (⚠️):** 1.1, 1.5, 1.6, 2.2, 2.7, 3.2, 4.3, 4.5, 4.6, 4.9, 5.3.
 - **Confirmar com o Kru (❓):** 1.3 (Chupasart), 2.3, 4.7, 5.1, 5.2.
 - **Confirmados (✅):** 1.4, 1.7, 2.4, 2.5, 2.8, 3.3, 4.1, 4.2, 4.4, 4.8.
+
+## Situação
+
+**Aplicado na apostila:** 1.1, 1.2, 1.5, 1.6, 1.7, 2.1, 2.2, 2.3 (texto com ressalva), 2.6, 3.2, 4.3, 4.4, 4.5, 4.6, 4.9, 5.3.
+
+**Aguardando o Kru:**
+- 1.3 — Chupasart: existe fonte? Mantém o termo?
+- 2.7 — Nome completo e cidade de "Narany".
+- 3.1 — Tabela oficial da escala brasileira de prajied seguida pela Thaifight (e a imagem correspondente).
+- 4.7 — Intervalo de 2 min no profissional (conferir no regulamento do WMC).
+- 5.1 e 5.2 — Números "60% da potência" e "300 chutes": manter, suavizar ou retirar.
 
 ## Fontes
 
