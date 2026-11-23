@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Thai Fight — Instagram Grid Preview</title>
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      font-family: system-ui, sans-serif;
+      color: #fff;
+      padding: 24px;
+    }
+    h1 { text-align: center; font-size: 1.25rem; letter-spacing: 0.2em; margin-bottom: 8px; }
+    p.sub { text-align: center; color: #FF5A00; font-size: 0.85rem; margin-bottom: 24px; }
+  .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .grid img { width: 100%; display: block; aspect-ratio: 1; object-fit: cover; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <h1>EQUIPE THAI FIGHT</h1>
+  <p class="sub">Instagram feed preview · 2×3 (top → bottom)</p>
+  <div class="grid">
+    <img src="post-01.png" alt="MUAY"/>
+    <img src="post-02.png" alt="Emblem"/>
+    <img src="post-03.png" alt="THAI"/>
+    <img src="post-04.png" alt="EQUIPE"/>
+    <img src="post-05.png" alt="THAI FIGHT"/>
+    <img src="post-06.png" alt="DESDE 2019"/>
+  </div>
+</body>
+</html>
