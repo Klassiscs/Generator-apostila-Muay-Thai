@@ -1,327 +1,326 @@
+/**
+ * Gerador da Apostila de Muay Thai — Equipe Thaifight
+ *
+ * Converte `apostila_muay_thai_completa.md` em PDF A4 (layout próximo da ABNT):
+ *   1. Converte o Markdown em HTML (conversor próprio, com suporte a alertas [!NOTE] etc.).
+ *   2. Gera o PDF com o Puppeteer (Chromium headless).
+ *   3. Lê o PDF gerado, descobre em que página cada capítulo e subtítulo caiu e gera o PDF de novo
+ *      com o sumário preenchido com as páginas reais.
+ *   4. Numera as páginas com o pdf-lib (a capa fica sem número).
+ *
+ * Uso: npm install && npm run gerar
+ */
 const fs = require('fs');
 const path = require('path');
+const { pathToFileURL } = require('url');
 
 const DIR = __dirname;
 const MD_FILE = path.join(DIR, 'apostila_muay_thai_completa.md');
 const HTML_FILE = path.join(DIR, 'apostila_muay_thai_completa.html');
 const PDF_FILE = path.join(DIR, 'Apostila_MuayThai_Thaifight_FINAL.pdf');
 
-let md = fs.readFileSync(MD_FILE, 'utf8');
-if (md.charCodeAt(0) === 0xFEFF) md = md.slice(1);
+// Títulos de nível 2 que não entram no sumário
+const FORA_DO_SUMARIO = new Set(['SUMÁRIO', 'ENCERRAMENTO']);
+
+// ---------------------------------------------------------------------------
+// Utilitários
+// ---------------------------------------------------------------------------
 
 function slugify(text) {
-  return text.toLowerCase()
-    .replace(/[àáâãäå]/g, "a").replace(/[èéêë]/g, "e").replace(/[ìíîï]/g, "i")
-    .replace(/[òóôõö]/g, "o").replace(/[ùúûü]/g, "u").replace(/[ç]/g, "c")
+  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
     .replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
 
-md = md.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (match, alt, src) => {
-  if (!src.startsWith('http') && !src.startsWith('file:///')) {
-    const decoded = decodeURIComponent(src);
-    const abs = path.resolve(DIR, decoded).replace(/\\/g, '/');
-    return `![${alt}](file:///${abs})`;
-  }
-  return match;
-});
+function escapeHtml(text) {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function escapeAttr(text) {
+  return escapeHtml(text).replace(/"/g, '&quot;');
+}
+
+/** Converte um caminho relativo (do .md) em URL file:// absoluta. */
+function resolveSrc(src) {
+  if (/^(https?:|file:|data:)/.test(src)) return src;
+  return pathToFileURL(path.resolve(DIR, decodeURIComponent(src))).href;
+}
 
 function processInline(line) {
+  line = escapeHtml(line);
+  line = line.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (m, alt, src) => `<img src="${resolveSrc(src)}" alt="${alt}">`);
+  line = line.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
   line = line.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   line = line.replace(/\*([^*]+)\*/g, '<em>$1</em>');
   line = line.replace(/`([^`]+)`/g, '<code>$1</code>');
-  line = line.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1">');
-  line = line.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
   return line;
 }
 
-const pageMap = {
-  "1-introducao-o-que-e-muay-thai": 4,
-  "2-os-mandamentos-do-muay-thai": 5,
-  "3-a-historia-do-muay-thai": 6,
-  "4-8-regras-de-ouro-para-iniciantes": 10,
-  "5-equipamentos-e-roupas-para-muay-thai": 12,
-  "6-treino": 15,
-  "7-lutas-de-muay-thai": 17,
-  "8-graduacao-no-muay-thai": 21,
-  "9-termos-em-tailandes-utilizados-no-muay-thai": 25,
-  "10-tecnicas-de-muay-thai": 27,
-  "11-golpes-do-muay-thai": 29
+/** Divide uma linha de tabela Markdown em células, mantendo as células vazias. */
+function splitRow(line) {
+  return line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+}
+
+// ---------------------------------------------------------------------------
+// Markdown -> HTML
+// ---------------------------------------------------------------------------
+
+const ALERT_LABELS = {
+  note: '\u{1F4D8} Nota',
+  tip: '\u{1F4A1} Dica',
+  important: '⚠️ Importante',
+  warning: '⚠️ Atenção',
+  caution: '\u{1F534} Cuidado',
 };
 
-function mdToHtml(text) {
+/**
+ * @param {string} text Markdown
+ * @param {Object<string, number>} pageMap id do capítulo -> página (vazio na 1ª passada)
+ * @returns {{html: string, chapters: Chapter[]}}
+ *
+ * @typedef {{id: string, title: string, heading: string|null}} TocSub
+ *   Subitem do sumário. `heading` é o título ### correspondente (ou null: usa a página do capítulo).
+ * @typedef {{id: string, title: string, subs: TocSub[]}} Chapter
+ */
+/** Chave de comparação de títulos: só letras sem acento e números, em maiúsculas. */
+function headingKey(text) {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
+/** Chave do subitem no mapa de páginas (dois subitens podem apontar para o mesmo título). */
+const subKey = (chapter, sub) => `${chapter.id}::${sub.title}`;
+
+function mdToHtml(text, pageMap) {
   let html = '';
   const lines = text.split('\n');
+  const chapters = [];
   let inTable = false;
-  let inList = false;
-  let listType = '';
-  let inBlockquote = false;
-  let blockquoteContent = '';
+  let listType = '';          // '', 'ol' ou 'ul'
+  let blockquote = null;      // conteúdo acumulado do blockquote, ou null
   let isFirstH2 = true;
-  let isSumario = false;
+  let skippingSumarioTable = false;
+  const tableSubs = {};       // nº do capítulo -> subitens listados na tabela de sumário do .md
+  let tableChapter = 0;
+  const subheadings = [];     // títulos ### com o capítulo a que pertencem
 
   function flushBlockquote() {
-    if (inBlockquote && blockquoteContent) {
-      let content = blockquoteContent.trim();
-      let alertType = '';
-      const alertMatch = content.match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/);
-      if (alertMatch) {
-        alertType = alertMatch[1].toLowerCase();
-        content = content.replace(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/, '');
-      }
-      if (alertType) {
-        const labels = { note: '\u{1F4D8} Nota', tip: '\u{1F4A1} Dica', important: '\u26A0\uFE0F Importante', warning: '\u26A0\uFE0F Aten\u00E7\u00E3o', caution: '\u{1F534} Cuidado' };
-        html += '<div class="alert alert-' + alertType + '"><p class="alert-title">' + labels[alertType] + '</p>' + content.split('\n').map(l => '<p>' + processInline(l) + '</p>').join('') + '</div>\n';
-      } else {
-        html += '<blockquote>' + content.split('\n').map(l => '<p>' + processInline(l) + '</p>').join('') + '</blockquote>\n';
-      }
+    if (blockquote === null) return;
+    let content = blockquote.trim();
+    const alertMatch = content.match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/);
+    const paragraphs = c => c.split('\n').map(l => '<p>' + processInline(l) + '</p>').join('');
+    if (alertMatch) {
+      const type = alertMatch[1].toLowerCase();
+      content = content.slice(alertMatch[0].length);
+      html += `<div class="alert alert-${type}"><p class="alert-title">${ALERT_LABELS[type]}</p>${paragraphs(content)}</div>\n`;
+    } else {
+      html += `<blockquote>${paragraphs(content)}</blockquote>\n`;
     }
-    inBlockquote = false;
-    blockquoteContent = '';
+    blockquote = null;
   }
 
   function flushList() {
-    if (inList) {
-      html += listType === 'ol' ? '</ol>\n' : '</ul>\n';
-      inList = false;
-      listType = '';
-    }
+    if (listType) { html += `</${listType}>\n`; listType = ''; }
   }
 
   function closeTable() {
-    if (inTable) {
-      html += '</tbody></table>\n';
-      inTable = false;
-    }
+    if (inTable) { html += '</tbody></table>\n'; inTable = false; }
+  }
+
+  function closeAll() { flushList(); closeTable(); }
+
+  function openList(type) {
+    if (listType !== type) { flushList(); html += `<${type}>\n`; listType = type; }
   }
 
   for (let i = 0; i < lines.length; i++) {
-    let line = lines[i].replace(/\r$/, '');
+    const line = lines[i].replace(/\r$/, '');
 
-    if (inBlockquote) {
-      if (line.startsWith('> ') || line === '>') {
-        blockquoteContent += '\n' + line.replace(/^>\s?/, '');
-        continue;
-      } else {
-        flushBlockquote();
-      }
+    // Blockquotes / alertas
+    if (blockquote !== null) {
+      if (line.startsWith('>')) { blockquote += '\n' + line.replace(/^>\s?/, ''); continue; }
+      flushBlockquote();
     }
-
     if (line.startsWith('> ')) {
-      flushList(); closeTable();
-      inBlockquote = true;
-      blockquoteContent = line.replace(/^>\s?/, '');
+      closeAll();
+      blockquote = line.replace(/^>\s?/, '');
       continue;
     }
 
-    if (line === '---') {
-      flushList(); closeTable();
-      continue;
-    }
-
-    // Capture and replace Sumario
-    if (line.startsWith('| Nº | Capítulo |')) {
-      isSumario = true;
-      continue;
-    }
-    if (isSumario && line.startsWith('|')) {
-      continue;
-    }
-    if (isSumario && !line.startsWith('|')) {
-      isSumario = false;
-      html += '<div class="toc-container">\n';
-      const tocEntries = [
-        { id: "1-introducao-o-que-e-muay-thai", title: "1. INTRODUÇÃO: O QUE É MUAY THAI?" },
-        { id: "2-os-mandamentos-do-muay-thai", title: "2. OS MANDAMENTOS DO MUAY THAI" },
-        { id: "3-a-historia-do-muay-thai", title: "3. A HISTÓRIA DO MUAY THAI" },
-        { id: "4-8-regras-de-ouro-para-iniciantes", title: "4. 8 REGRAS DE OURO PARA INICIANTES" },
-        { id: "5-equipamentos-e-roupas-para-muay-thai", title: "5. EQUIPAMENTOS E ROUPAS PARA MUAY THAI" },
-        { id: "6-treino", title: "6. TREINO" },
-        { id: "7-lutas-de-muay-thai", title: "7. LUTAS DE MUAY THAI" },
-        { id: "8-graduacao-no-muay-thai", title: "8. GRADUAÇÃO NO MUAY THAI" },
-        { id: "9-termos-em-tailandes-utilizados-no-muay-thai", title: "9. TERMOS EM TAILANDÊS UTILIZADOS NO MUAY THAI" },
-        { id: "10-tecnicas-de-muay-thai", title: "10. TÉCNICAS DE MUAY THAI" },
-        { id: "11-golpes-do-muay-thai", title: "11. GOLPES DO MUAY THAI" }
-      ];
-      tocEntries.forEach(entry => {
-        html += `
-        <div class="toc-item">
-          <a href="#${entry.id}" class="toc-link">${entry.title}</a>
-          <span class="toc-dots"></span>
-          <span class="toc-page">${pageMap[entry.id]}</span>
-        </div>\n`;
-      });
-      html += '</div>\n';
-    }
-
-    const imgMatch = line.match(/^!\[([^\]]*)\]\(([^)]+)\)/);
-    if (imgMatch) {
-      flushList(); closeTable();
-      html += '<div class="img-container"><img src="' + imgMatch[2] + '" alt="' + imgMatch[1] + '"></div>\n';
-      continue;
-    }
-
-    if (line.startsWith('<div') || line.startsWith('</div')) {
-      flushList(); closeTable();
-      let htmlLine = line.replace(/src="([^"]+)"/g, (m, src) => {
-        if (!src.startsWith('http') && !src.startsWith('file:///')) {
-          const decoded = decodeURIComponent(src);
-          const abs = path.resolve(DIR, decoded).replace(/\\/g, '/');
-          return 'src="file:///' + abs + '"';
+    // A tabela de sumário do .md não é impressa como tabela: dela vêm só os subitens
+    // ("— ...") de cada capítulo. Os capítulos e as páginas são gerados automaticamente.
+    if (skippingSumarioTable) {
+      if (line.startsWith('|')) {
+        const [num, text = ''] = splitRow(line);
+        if (/^\d+$/.test(num)) tableChapter = Number(num);
+        else if (tableChapter && /^[—–-]\s*/.test(text)) {
+          (tableSubs[tableChapter] ??= []).push(text.replace(/^[—–-]\s*/, ''));
         }
-        return m;
-      });
-      html += htmlLine + '\n';
+        continue;
+      }
+      if (line.trim() === '') continue;
+      skippingSumarioTable = false;
+    }
+
+    if (line === '---') { closeAll(); continue; }
+
+    const imgMatch = line.match(/^!\[([^\]]*)\]\(([^)]+)\)\s*$/);
+    if (imgMatch) {
+      closeAll();
+      html += `<div class="img-container"><img src="${resolveSrc(imgMatch[2])}" alt="${escapeAttr(imgMatch[1])}"></div>\n`;
       continue;
     }
 
-    const h1Match = line.match(/^# (.+)/);
-    if (h1Match) { flushList(); closeTable(); html += '<h1>' + processInline(h1Match[1]) + '</h1>\n'; continue; }
+    // HTML bruto (usado na capa)
+    if (line.startsWith('<div') || line.startsWith('</div')) {
+      closeAll();
+      html += line.replace(/src="([^"]+)"/g, (m, src) => `src="${resolveSrc(src)}"`) + '\n';
+      continue;
+    }
 
-    const h2Match = line.match(/^## (.+)/);
-    if (h2Match) {
-      flushList(); closeTable();
-      const txt = h2Match[1].trim();
+    const heading = line.match(/^(#{1,4}) (.+)/);
+    if (heading) {
+      closeAll();
+      const level = heading[1].length;
+      const txt = heading[2].trim();
       const id = slugify(txt);
-      if (isFirstH2) {
-        html += '<h2 class="subtitle">' + processInline(txt) + '</h2>\n';
+      if (level === 2 && isFirstH2) {
+        html += `<h2 class="subtitle">${processInline(txt)}</h2>\n`;
         isFirstH2 = false;
-      } else if (txt === 'SUMÁRIO' || txt === 'SUM\u00C1RIO') {
-        html += '<h2 class="sumario-title" id="' + id + '">' + processInline(txt) + '</h2>\n';
-      } else if (txt === 'ENCERRAMENTO') {
-        html += '<h2 class="encerramento" id="' + id + '">' + processInline(txt) + '</h2>\n';
+      } else if (level === 2 && txt === 'SUMÁRIO') {
+        html += `<h2 class="sumario-title" id="${id}">${processInline(txt)}</h2>\n<!--SUMARIO-->\n`;
+        skippingSumarioTable = true;
+      } else if (level === 2) {
+        if (!FORA_DO_SUMARIO.has(txt)) chapters.push({ id, title: txt, subs: [] });
+        const cls = txt === 'ENCERRAMENTO' ? ' class="encerramento"' : '';
+        html += `<h2${cls} id="${id}">${processInline(txt)}</h2>\n`;
+      } else if (level === 1) {
+        html += `<h1>${processInline(txt)}</h1>\n`;
       } else {
-        html += '<h2 id="' + id + '">' + processInline(txt) + '</h2>\n';
+        if (level === 3 && chapters.length) subheadings.push({ chapter: chapters.length - 1, id, title: txt });
+        html += `<h${level} id="${id}">${processInline(txt)}</h${level}>\n`;
       }
       continue;
     }
 
-    const h3Match = line.match(/^### (.+)/);
-    if (h3Match) { flushList(); closeTable(); html += '<h3 id="' + slugify(h3Match[1]) + '">' + processInline(h3Match[1]) + '</h3>\n'; continue; }
-
-    const h4Match = line.match(/^#### (.+)/);
-    if (h4Match) { flushList(); closeTable(); html += '<h4 id="' + slugify(h4Match[1]) + '">' + processInline(h4Match[1]) + '</h4>\n'; continue; }
-
+    // Tabelas
     if (line.startsWith('|')) {
       flushList();
+      const cells = splitRow(line);
       if (!inTable) {
-        html += '<table>\n';
+        html += '<table>\n<thead><tr>' + cells.map(c => `<th>${processInline(c)}</th>`).join('') + '</tr></thead>\n<tbody>\n';
         inTable = true;
-        const cells = line.split('|').filter(c => c.trim() !== '');
-        html += '<thead><tr>';
-        cells.forEach(c => html += '<th>' + processInline(c.trim()) + '</th>');
-        html += '</tr></thead>\n<tbody>\n';
-        if (i + 1 < lines.length && lines[i + 1].match(/^\|[\s\-:|]+\|/)) i++;
-        continue;
+        if (i + 1 < lines.length && /^\|[\s\-:|]+\|\s*$/.test(lines[i + 1])) i++; // pula a linha |---|
       } else {
-        const cells = line.split('|').filter(c => c.trim() !== '');
-        html += '<tr>';
-        cells.forEach(c => html += '<td>' + processInline(c.trim()) + '</td>');
-        html += '</tr>\n';
-        continue;
+        html += '<tr>' + cells.map(c => `<td>${processInline(c)}</td>`).join('') + '</tr>\n';
       }
-    } else {
-      closeTable();
+      continue;
     }
+    closeTable();
 
+    // Listas (aceita "*" e "-")
     const olMatch = line.match(/^(\d+)\.\s+(.+)/);
-    if (olMatch) {
-      if (!inList || listType !== 'ol') { flushList(); html += '<ol>\n'; inList = true; listType = 'ol'; }
-      html += '<li>' + processInline(olMatch[2]) + '</li>\n';
-      continue;
-    }
+    if (olMatch) { openList('ol'); html += `<li>${processInline(olMatch[2])}</li>\n`; continue; }
 
-    const ulMatch = line.match(/^\*\s+(.+)/);
-    if (ulMatch) {
-      if (!inList || listType !== 'ul') { flushList(); html += '<ul>\n'; inList = true; listType = 'ul'; }
-      html += '<li>' + processInline(ulMatch[1]) + '</li>\n';
-      continue;
-    }
+    const ulMatch = line.match(/^[*-]\s+(.+)/);
+    if (ulMatch) { openList('ul'); html += `<li>${processInline(ulMatch[1])}</li>\n`; continue; }
 
-    const subUlMatch = line.match(/^\s+\*\s+(.+)/);
-    if (subUlMatch && inList) {
-      html += '<li class="sub-item">' + processInline(subUlMatch[1]) + '</li>\n';
-      continue;
-    }
+    const subMatch = line.match(/^\s+[*-]\s+(.+)/);
+    if (subMatch && listType) { html += `<li class="sub-item">${processInline(subMatch[1])}</li>\n`; continue; }
 
-    if (line.match(/^\*[^*]+\*$/) && !line.match(/^\*\*/)) {
-      html += '<p class="caption">' + processInline(line) + '</p>\n';
+    // Legenda de imagem: linha inteira em itálico
+    if (/^\*[^*]+\*$/.test(line)) {
+      flushList();
+      html += `<p class="caption">${processInline(line)}</p>\n`;
       continue;
     }
 
     if (line.trim() === '') { flushList(); continue; }
 
     flushList();
-    html += '<p>' + processInline(line) + '</p>\n';
+    html += `<p>${processInline(line)}</p>\n`;
   }
+  flushBlockquote(); closeAll();
 
-  flushBlockquote(); flushList(); closeTable();
-  return html;
+  // Liga cada subitem da tabela de sumário ao título ### do mesmo capítulo que começa com o mesmo texto
+  chapters.forEach((c, k) => {
+    for (const title of tableSubs[k + 1] ?? []) {
+      const h = subheadings.find(sh => sh.chapter === k && headingKey(sh.title).startsWith(headingKey(title)));
+      c.subs.push(h ? { id: h.id, title, heading: h.title } : { id: c.id, title, heading: null });
+    }
+  });
+
+  const tocRow = (cls, id, title, key) => `
+  <div class="toc-item${cls}">
+    <a href="#${id}" class="toc-link">${processInline(title)}</a>
+    <span class="toc-dots"></span>
+    <span class="toc-page">${pageMap[key] ?? '00'}</span>
+  </div>`;
+  const toc = '<div class="toc-container">' + chapters.map(c =>
+    tocRow('', c.id, c.title, c.id) + c.subs.map(sub => tocRow(' toc-sub', sub.id, '— ' + sub.title, subKey(c, sub))).join('')
+  ).join('\n') + '\n</div>\n';
+
+  return { html: html.replace('<!--SUMARIO-->', toc), chapters };
 }
 
-const bodyHtml = mdToHtml(md);
+// ---------------------------------------------------------------------------
+// Página HTML completa
+// ---------------------------------------------------------------------------
 
-const fullHtml = `<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<style>
+const CSS = `
   @page { size: A4; margin: 30mm 20mm 20mm 30mm; }
   @page:first { margin: 0; background: #111; }
   * { box-sizing: border-box; }
 
-  body { font-family: 'Times New Roman', Georgia, serif; font-size: 12pt; line-height: 1.5; color: #1a1a1a; text-align: justify; hyphens: auto; -webkit-hyphens: auto; word-wrap: break-word; overflow-wrap: break-word; margin: 0; padding: 0; }
+  body { font-family: 'Times New Roman', Georgia, serif; font-size: 12pt; line-height: 1.5; color: #1a1a1a; text-align: justify; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; margin: 0; padding: 0; }
+  h1, h2, h3, h4, .toc-link { hyphens: manual; -webkit-hyphens: manual; }
 
-  /* ===== COVER PAGE V2 ===== */
-  h1 { font-size: 22pt; font-weight: bold; text-align: center; text-transform: uppercase; color: #ffffff; margin: 0; padding: 30pt 30pt 6pt 30pt; page-break-after: avoid; background: #111; }
-  h2.subtitle { page-break-before: avoid; color: #e67e22; border-bottom: none; font-size: 14pt; text-align: center; margin: 0; padding: 0 30pt 20pt 30pt; background: #111; font-style: italic; }
+  /* ===== CAPA ===== */
+  h1 { font-size: 22pt; font-weight: bold; text-align: center; text-transform: uppercase; color: #ffffff; margin: 0; padding: 30pt 30pt 6pt 30pt; break-after: avoid; background: #111; }
+  h2.subtitle { break-before: avoid; color: #e67e22; border-bottom: none; font-size: 14pt; text-align: center; margin: 0; padding: 0 30pt 20pt 30pt; background: #111; font-style: italic; }
   div[align="center"] { text-align: center; background: #111; padding: 40pt 0 30pt 0; margin: 0; }
-  div[align="center"] img { max-width: 420pt; width: 90%; height: auto; border-radius: 0; box-shadow: none; }
-  div[align="center"] + blockquote, h2.subtitle + blockquote { background: #111; border-left: 3pt solid #e67e22; color: #ccc; margin: 0; padding: 16pt 40pt 60pt 40pt; text-align: center; page-break-after: always; }
-  h2.subtitle + blockquote p, div[align="center"] + blockquote p { text-indent: 0; color: #ccc; }
+  div[align="center"] img { max-width: 420pt; width: 90%; height: auto; }
+  div[align="center"] + blockquote { background: #111; border-left: 3pt solid #e67e22; color: #ccc; margin: 0; padding: 16pt 40pt 60pt 40pt; text-align: center; break-after: page; }
+  div[align="center"] + blockquote p { text-indent: 0; color: #ccc; }
 
-  /* Extra cover-page background filler to reach the bottom safely */
-  .cover-filler { background: #111; min-height: 50vh; }
-
-  /* ===== SUMARIO ABNT ===== */
-  h2.sumario-title { page-break-before: always; page-break-after: avoid; font-size: 18pt; font-weight: bold; color: #c35000; border-bottom: 2.5pt solid #c35000; padding-bottom: 6pt; margin-top: 0pt; margin-bottom: 14pt; text-align: center; letter-spacing: 2pt; }
+  /* ===== SUMÁRIO ===== */
+  h2.sumario-title { font-size: 18pt; text-align: center; letter-spacing: 2pt; margin-top: 0; margin-bottom: 14pt; padding-bottom: 6pt; }
   .toc-container { width: 90%; margin: 0 auto 30pt auto; }
   .toc-item { display: flex; align-items: baseline; margin-bottom: 8pt; }
   .toc-link { color: #1a1a1a; text-decoration: none; font-weight: bold; font-size: 12pt; }
-  .toc-link:hover { color: #c35000; text-decoration: underline; }
   .toc-dots { flex-grow: 1; border-bottom: 1.5pt dotted #999; margin: 0 10px; position: relative; top: -3pt; }
   .toc-page { color: #1a1a1a; font-weight: bold; font-size: 12pt; }
+  .toc-sub { margin: 0 0 3pt 14pt; }
+  .toc-sub .toc-link, .toc-sub .toc-page { font-weight: normal; font-size: 10.5pt; }
+  .toc-sub .toc-dots { border-bottom-width: 1pt; }
 
-  /* ===== CHAPTER HEADINGS V2 ===== */
-  h2 { font-size: 16pt; font-weight: bold; color: #c35000; border-bottom: 2.5pt solid #c35000; padding-bottom: 4pt; margin-top: 18pt; margin-bottom: 10pt; page-break-after: avoid; page-break-before: always; }
-  h2.encerramento { page-break-before: always; }
-  h3 { font-size: 13pt; font-weight: bold; color: #2a2a2a; margin-top: 14pt; margin-bottom: 6pt; page-break-after: avoid; }
-  h4 { font-size: 12pt; font-weight: bold; color: #444; margin-top: 10pt; margin-bottom: 4pt; page-break-after: avoid; }
+  /* ===== TÍTULOS ===== */
+  h2 { font-size: 16pt; font-weight: bold; color: #c35000; border-bottom: 2.5pt solid #c35000; padding-bottom: 4pt; margin-top: 18pt; margin-bottom: 10pt; break-before: page; break-after: avoid; }
+  h3 { font-size: 13pt; font-weight: bold; color: #2a2a2a; margin-top: 14pt; margin-bottom: 6pt; break-after: avoid; }
+  h4 { font-size: 12pt; font-weight: bold; color: #444; margin-top: 10pt; margin-bottom: 4pt; break-after: avoid; }
   p { margin: 0 0 8pt 0; text-indent: 1.25cm; orphans: 3; widows: 3; }
 
-  /* ===== IMAGES V2 ===== */
-  .img-container { text-align: center; margin: 14pt 0; page-break-inside: avoid; }
+  /* ===== IMAGENS ===== */
+  .img-container { text-align: center; margin: 14pt 0; break-inside: avoid; }
   .img-container img { max-width: 85%; max-height: 280pt; height: auto; border-radius: 4pt; box-shadow: 0 1pt 4pt rgba(0,0,0,0.15); }
   .caption { text-align: center; font-size: 10pt; color: #555; font-style: italic; margin-top: -8pt; margin-bottom: 12pt; text-indent: 0; }
 
-  /* ===== TABLES V2 ===== */
-  table { width: 100%; border-collapse: collapse; margin: 10pt 0 14pt 0; font-size: 10.5pt; page-break-inside: avoid; }
+  /* ===== TABELAS ===== */
+  table { width: 100%; border-collapse: collapse; margin: 10pt 0 14pt 0; font-size: 10.5pt; break-inside: avoid; }
   thead { background-color: #c35000; color: white; }
   th { padding: 6pt 8pt; text-align: left; font-weight: bold; border: 1pt solid #a04000; }
-  td { padding: 5pt 8pt; border: 1pt solid #ddd; vertical-align: top; }
+  td { padding: 5pt 8pt; border: 1pt solid #ddd; vertical-align: top; text-align: left; hyphens: manual; -webkit-hyphens: manual; }
   tbody tr:nth-child(even) { background-color: #faf5f0; }
-  tbody tr:hover { background-color: #fff0e0; }
 
-  /* ===== LISTS V2 ===== */
+  /* ===== LISTAS ===== */
   ol, ul { margin: 6pt 0 10pt 0; padding-left: 2cm; }
-  li { margin-bottom: 4pt; text-align: justify; }
+  li { margin-bottom: 4pt; text-align: justify; orphans: 3; widows: 3; }
   li.sub-item { margin-left: 1cm; list-style-type: circle; }
 
-  /* ===== BLOCKQUOTES V2 ===== */
-  blockquote { margin: 10pt 0 10pt 1cm; padding: 8pt 12pt; border-left: 3.5pt solid #c35000; background-color: #fdf8f4; font-style: italic; color: #333; page-break-inside: avoid; }
+  /* ===== CITAÇÕES ===== */
+  blockquote { margin: 10pt 0 10pt 1cm; padding: 8pt 12pt; border-left: 3.5pt solid #c35000; background-color: #fdf8f4; font-style: italic; color: #333; break-inside: avoid; }
   blockquote p { text-indent: 0; margin: 4pt 0; }
 
-  /* ===== ALERTS V2 ===== */
-  .alert { margin: 12pt 0; padding: 10pt 14pt; border-radius: 4pt; border-left: 4pt solid; page-break-inside: avoid; }
+  /* ===== BOXES (alertas) ===== */
+  .alert { margin: 12pt 0; padding: 10pt 14pt; border-radius: 4pt; border-left: 4pt solid; break-inside: avoid; }
   .alert p { text-indent: 0; margin: 3pt 0; }
   .alert-title { font-weight: bold; font-size: 11pt; margin-bottom: 4pt !important; text-indent: 0 !important; }
   .alert-note { border-color: #0969da; background-color: #f0f6ff; }
@@ -337,72 +336,132 @@ const fullHtml = `<!DOCTYPE html>
 
   a { color: #c35000; text-decoration: none; }
   code { background-color: #f4f0ec; padding: 1pt 4pt; border-radius: 3pt; font-size: 10.5pt; font-family: 'Consolas', 'Courier New', monospace; }
+`;
 
-  @media print {
-    h2 { page-break-before: always; }
-    h1 + h2 { page-break-before: avoid; }
-    .img-container { page-break-inside: avoid; }
-    table { page-break-inside: avoid; }
-    .alert { page-break-inside: avoid; }
-    blockquote { page-break-inside: avoid; }
-    h2, h3, h4 { page-break-after: avoid; }
-  }
-</style>
+function buildHtml(md, pageMap) {
+  const { html, chapters } = mdToHtml(md, pageMap);
+  const full = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<style>${CSS}</style>
 </head>
 <body>
-${bodyHtml.replace(/(<div align="center"]\s*\+\s*blockquote[\s\S]*?<\/blockquote>)/, '$1\n<div class="cover-filler"></div>')}
+${html}
 </body>
 </html>`;
-
-fs.writeFileSync(HTML_FILE, fullHtml, 'utf8');
-console.log('HTML gerado:', HTML_FILE);
-
-async function generatePDF() {
-  const puppeteer = require('puppeteer');
-  const browser = await puppeteer.launch({
-    headless: 'new',
-    args: ['--no-sandbox', '--disable-setuid-sandbox', '--allow-file-access-from-files']
-  });
-  const page = await browser.newPage();
-  const fileUrl = 'file:///' + HTML_FILE.replace(/\\/g, '/');
-  console.log('Abrindo:', fileUrl);
-
-  await page.goto(fileUrl, { waitUntil: 'networkidle0', timeout: 30000 });
-
-  // Do NOT pass explicit margin object, so Puppeteer uses CSS @page margins!
-  // This allows @page:first { margin: 0 } to work properly, pushing the black background to the edges!
-  await page.pdf({
-    path: PDF_FILE,
-    format: 'A4',
-    printBackground: true,
-    preferCSSPageSize: true, // Crucial for @page margins!
-    displayHeaderFooter: true,
-    headerTemplate: '<div></div>',
-    footerTemplate: '<div style="width:100%;text-align:center;font-size:9pt;color:#888;font-family:Times New Roman,serif;margin-bottom:10mm;"><span class="pageNumber"></span></div>',
-  });
-
-  console.log('PDF gerado com sucesso. Aplicando mascara na capa para ocultar rodapé...');
-  await browser.close();
-
-  const { PDFDocument, rgb } = require('pdf-lib');
-  const pdfBytes = fs.readFileSync(PDF_FILE);
-  const pdfDoc = await PDFDocument.load(pdfBytes);
-  const pages = pdfDoc.getPages();
-  const firstPage = pages[0];
-  
-  // Draw BLACK rectangle to hide the page number on the cover, since the background is #111
-  // rgb expects 0 to 1 values. #111 is 17/255 = 0.066
-  const bgCol = 17 / 255;
-  firstPage.drawRectangle({
-    x: 0,
-    y: 0,
-    width: firstPage.getWidth(),
-    height: 50,
-    color: rgb(bgCol, bgCol, bgCol),
-  });
-  
-  fs.writeFileSync(PDF_FILE, await pdfDoc.save());
-  console.log('Mascara preta (#111) aplicada com sucesso!');
+  return { html: full, chapters };
 }
 
-generatePDF().catch(err => { console.error('Erro ao gerar PDF:', err.message); process.exit(1); });
+// ---------------------------------------------------------------------------
+// PDF
+// ---------------------------------------------------------------------------
+
+async function renderPdf(browser, html) {
+  fs.writeFileSync(HTML_FILE, html, 'utf8');
+  const page = await browser.newPage();
+  await page.goto(pathToFileURL(HTML_FILE).href, { waitUntil: 'networkidle0', timeout: 60000 });
+  // Sem margem explícita: o Puppeteer usa as margens do @page (inclusive @page:first sem margem na capa).
+  const pdf = await page.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true });
+  await page.close();
+  return Buffer.from(pdf);
+}
+
+/**
+ * Descobre a página (1 = capa) de cada capítulo e de cada subitem do sumário.
+ * Considera só o texto dos títulos (fonte >= 13pt), para não confundir com o corpo do texto.
+ * @param {Chapter[]} chapters
+ * @returns {Promise<Object<string, number>>} chave (id do capítulo ou subKey) -> página
+ */
+async function findPages(pdfBytes, chapters) {
+  const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const task = pdfjs.getDocument({ data: new Uint8Array(pdfBytes), verbosity: 0 });
+  const doc = await task.promise;
+  const headings = [];
+  for (let n = 1; n <= doc.numPages; n++) {
+    const content = await (await doc.getPage(n)).getTextContent();
+    const big = content.items.filter(it => Math.hypot(it.transform[2], it.transform[3]) >= 12.9);
+    headings.push(headingKey(big.map(it => it.str).join('')));
+  }
+  await task.destroy();
+
+  // O título do sumário (18pt) também é grande: procura só depois da página dele.
+  const pageMap = {};
+  let from = headings.findIndex(t => t.includes(headingKey('SUMÁRIO'))) + 1;
+  for (const c of chapters) {
+    const idx = headings.findIndex((t, k) => k >= from && t.includes(headingKey(c.title)));
+    if (idx === -1) throw new Error(`Capítulo não encontrado no PDF: "${c.title}"`);
+    pageMap[c.id] = idx + 1;
+    from = idx;
+    let subFrom = idx;
+    for (const sub of c.subs) {
+      if (!sub.heading) { pageMap[subKey(c, sub)] = idx + 1; continue; }
+      const sIdx = headings.findIndex((t, k) => k >= subFrom && t.includes(headingKey(sub.heading)));
+      if (sIdx === -1) throw new Error(`Subtítulo não encontrado no PDF: "${sub.heading}"`);
+      pageMap[subKey(c, sub)] = sIdx + 1;
+      subFrom = sIdx;
+    }
+  }
+  return pageMap;
+}
+
+/** Numera as páginas no rodapé, exceto a capa. */
+async function addPageNumbers(pdfBytes) {
+  const { PDFDocument, StandardFonts, rgb } = require('pdf-lib');
+  const doc = await PDFDocument.load(pdfBytes);
+  const font = await doc.embedFont(StandardFonts.TimesRoman);
+  const size = 9;
+  doc.getPages().forEach((page, i) => {
+    if (i === 0) return;
+    const label = String(i + 1);
+    page.drawText(label, {
+      x: (page.getWidth() - font.widthOfTextAtSize(label, size)) / 2,
+      y: 30,
+      size,
+      font,
+      color: rgb(0.53, 0.53, 0.53),
+    });
+  });
+  return Buffer.from(await doc.save());
+}
+
+async function main() {
+  let md = fs.readFileSync(MD_FILE, 'utf8');
+  if (md.charCodeAt(0) === 0xFEFF) md = md.slice(1);
+
+  const puppeteer = require('puppeteer');
+  const browser = await puppeteer.launch({
+    headless: true,
+    args: ['--no-sandbox', '--disable-setuid-sandbox', '--allow-file-access-from-files'],
+  });
+
+  try {
+    console.log('1/3 Gerando PDF provisório para medir as páginas...');
+    const first = buildHtml(md, {});
+    const draft = await renderPdf(browser, first.html);
+    const pageMap = await findPages(draft, first.chapters);
+    for (const c of first.chapters) {
+      console.log(`    p. ${String(pageMap[c.id]).padStart(2)}  ${c.title}`);
+      for (const sub of c.subs) {
+        const aviso = sub.heading ? '' : '  (sem subtítulo ### correspondente: usa a página do capítulo)';
+        console.log(`    p. ${String(pageMap[subKey(c, sub)]).padStart(2)}     — ${sub.title}${aviso}`);
+      }
+    }
+
+    console.log('2/3 Gerando PDF final com o sumário preenchido...');
+    const final = await renderPdf(browser, buildHtml(md, pageMap).html);
+
+    // Confere se o sumário não mudou a paginação
+    const check = await findPages(final, first.chapters);
+    const diff = Object.keys(pageMap).filter(k => check[k] !== pageMap[k]);
+    if (diff.length) console.warn('    AVISO: a paginação mudou depois de preencher o sumário:', diff.join(', '));
+
+    console.log('3/3 Numerando as páginas...');
+    fs.writeFileSync(PDF_FILE, await addPageNumbers(final));
+    console.log('PDF gerado:', PDF_FILE);
+  } finally {
+    await browser.close();
+  }
+}
+
+main().catch(err => { console.error('Erro ao gerar PDF:', err); process.exit(1); });

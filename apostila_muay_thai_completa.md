@@ -1,7 +1,7 @@
 ﻿# APOSTILA COMPLETA DE MUAY THAI
 ## Equipe Thaifight — A Arte das 8 Armas
 
-<div align="center"><br><img src="capa_thaifight.png" alt="Logotipo Oficial - Equipe Thaifight" width="500"><br><br></div>
+<div align="center"><br><img src="imagens/capa_thaifight.png" alt="Logotipo Oficial - Equipe Thaifight" width="500"><br><br></div>
 
 > *"O respeito é a base da arte marcial. Que sua jornada no Muay Thai seja repleta de aprendizado, disciplina e evolução!"*
 
@@ -58,7 +58,7 @@
 
 ## 1. INTRODUÇÃO: O QUE É MUAY THAI?
 
-O **Muay Thai** (มวยไทย), mundialmente conhecido como a **"Arte das Oito Armas"**, é a arte marcial nacional, o esporte e o maior orgulho cultural do Reino da Tailândia. A palavra *Muay* deriva do sânscrito *Mavya*, que significa "unir" ou "combater", e *Thai* refere-se ao povo tailandês — traduzindo-se literalmente como **"A Luta dos Livres"**.
+O **Muay Thai** (มวยไทย), mundialmente conhecido como a **"Arte das Oito Armas"**, é a arte marcial nacional, o esporte e o maior orgulho cultural do Reino da Tailândia. A palavra *Muay* significa "luta" ou "boxe" em tailandês e é associada ao sânscrito *Mavya* ("unir, amarrar"); *Thai* designa o povo tailandês e também significa "livre". Por isso, o nome é às vezes interpretado como **"A Luta dos Livres"** — embora a tradução literal seja "boxe tailandês".
 
 Diferente de outras artes marciais orientais que possuem um viés predominantemente filosófico ou de defesa pessoal de baixo contato, o Muay Thai foi forjado nos campos de batalha e na luta pela sobrevivência de um povo. É um esporte de **full-contact** (contato total) que transforma o corpo inteiro em arma. Os lutadores — chamados de **Nak Muay** (นักมวย) — utilizam **punhos, cotovelos, joelhos e canelas** de forma combinada e extremamente eficiente, justificando o apelido de "8 armas".
 
@@ -91,7 +91,7 @@ O Muay Thai carrega um forte código de honra e conduta que atravessa séculos. 
 5. **Cultivar a paciência e a humildade,** independentemente do seu nível de habilidade ou do número de vitórias. O Nak Muay que se acha invencível está prestes a ser humilhado.
 6. **Zelar pela higiene pessoal e do seu equipamento,** respeitando os colegas de treino: unhas das mãos e dos pés cortadas, roupas limpas, equipamento higienizado.
 7. **Honrar a sua equipe (Camp) e a bandeira do Muay Thai em qualquer situação,** seja em competições, seminários, encontros sociais ou no dia a dia.
-8. **Não desistir perante a dor ou a exaustão.** O Muay Thai forja o espírito indomável (*Jai Dee* — จัยดี — "coração forte"). A dor é temporária, a desistência é permanente.
+8. **Não desistir perante a dor ou a exaustão.** O Muay Thai forja o espírito indomável (*Jai Su* — ใจสู้ — "coração que luta", espírito de luta). A dor é temporária, a desistência é permanente.
 
 ---
 
@@ -99,7 +99,7 @@ O Muay Thai carrega um forte código de honra e conduta que atravessa séculos. 
 
 ### A origem do Muay Boran
 
-As raízes do Muay Thai remontam a mais de **2.000 anos**, época em que tribos nômades da etnia Tai migraram do sul da China (região da província de Yunnan) rumo ao Sudeste Asiático, estabelecendo-se onde hoje é o território da Tailândia. Durante esse longo percurso migratório que levou séculos, essas tribos enfrentaram constantes ataques de povos rivais, como birmaneses, khmer (cambojanos) e vietnamitas.
+As raízes do Muay Thai remontam a muitos séculos atrás. Entre os **séculos VII e XIII**, povos da etnia Tai se deslocaram do sul da China (região da atual província de Yunnan) rumo ao Sudeste Asiático, estabelecendo-se onde hoje é o território da Tailândia. Durante esse longo processo, essas populações enfrentaram constantes ataques de povos rivais, como birmaneses, khmer (cambojanos) e vietnamitas.
 
 Para sobreviver e defender seu território, desenvolveram táticas de combate chamadas **Chupasart** (ชูปาศาสตร์), que combinavam o uso de armas brancas (espadas, lanças, bastões, escudos) com técnicas de luta corporal desarmada. O Chupasart era ensinado aos soldados como uma arte militar completa.
 
@@ -115,28 +115,28 @@ Com o passar dos séculos, o Muay Boran transitou dos campos de batalha sangrent
 * **Rei Naresuan, o Grande (1590–1605):** Guerreiro lendário que libertou o Sião do domínio birmanês. Incentivou o treino militar de Muay Boran entre todos os seus soldados, tornando-o obrigatório no exército real.
 * **Phra Chao Sua — O "Rei Tigre" (1703–1709):** Tão apaixonado pela arte que disfarçava-se de homem comum para lutar em feiras de vilarejos e testar suas habilidades contra campeões locais, sem revelar sua identidade real.
 
-![Nai Khanom Tom — O Pai do Muay Thai](nai_khanom_tom_1782956743864.png)
+![Nai Khanom Tom — O Pai do Muay Thai](imagens/nai_khanom_tom.png)
 *Ilustração de Nai Khanom Tom, herói nacional e pai do Muay Thai, em sua lendária vitória de 1774.*
 
-O herói nacional mais reverenciado do Muay Thai é **Nai Khanom Tom** (นายขนมต้ม). Em **1767**, durante a devastadora invasão birmanesa à antiga capital **Ayutthaya**, ele foi capturado junto a milhares de prisioneiros siameses. Em **1774**, durante o festival de Hongsawadi, o rei birmanês Hsinbyushin ordenou um torneio de combate. Nai Khanom Tom pediu para lutar e **derrotou consecutivamente 10 dos melhores lutadores birmaneses sem intervalo de descanso**. O rei da Birmânia, impressionado, declarou: *"Cada parte do corpo dos siameses é envenenada de armas. Mesmo com as mãos nuas, ele pode derrotar dez homens."* Sua vitória garantiu sua liberdade e a de seus companheiros.
+O herói nacional mais reverenciado do Muay Thai é **Nai Khanom Tom** (นายขนมต้ม). Em **1767**, durante a devastadora invasão birmanesa à antiga capital **Ayutthaya**, ele foi capturado junto a milhares de prisioneiros siameses. Em **1774**, segundo as crônicas tailandesas, durante um festival religioso em **Rangoon** (atual Yangon), o rei birmanês **Mangra** (Hsinbyushin) ordenou um torneio de combate. Nai Khanom Tom pediu para lutar e **derrotou consecutivamente 10 dos melhores lutadores birmaneses sem intervalo de descanso**. O rei da Birmânia, impressionado, declarou: *"Cada parte do corpo dos siameses é envenenada de armas. Mesmo com as mãos nuas, ele pode derrotar dez homens."* Sua vitória garantiu sua liberdade e a de seus companheiros. Embora historiadores considerem o episódio mais lenda do que fato documentado, Nai Khanom Tom tornou-se o maior símbolo do espírito do Muay Thai.
 
 > [!IMPORTANT]
-> O dia **17 de março** é celebrado como o **"Dia Nacional do Muay Thai"** (Dia de Nai Khanom Tom) em toda a Tailândia, com torneios especiais, desfiles e homenagens ao maior guerreiro da arte.
+> O dia **17 de março** é celebrado na Tailândia como o **Dia de Nai Khanom Tom** (*Wan Nak Muay* — "Dia do Lutador"), com torneios e homenagens ao maior guerreiro da arte. Já o **Dia do Muay Thai** oficial é **6 de fevereiro**, definido pelo governo tailandês em 2011 em homenagem ao Rei Phra Chao Sua.
 
 **A Modernização (Século XX):** Nos anos **1920 a 1930**, durante o reinado do Rei **Rama VII** (Prajadhipok), o esporte passou por uma transformação drástica para se alinhar aos padrões esportivos internacionais e reduzir a mortalidade e os ferimentos graves que eram frequentes:
 * Introduziram-se os **ringues com cordas** (antes, as lutas eram em pátios abertos com círculos de corda no chão).
-* As **luvas de boxe acolchoadas** substituíram as cordas de cânhamo (*Kard Chuek*).
+* As **luvas de boxe acolchoadas** substituíram as cordas de cânhamo (*Kard Chuek*), por volta de **1929**.
 * Criaram-se **categorias de peso**, **regras claras**, **árbitros** e **rounds cronometrados**.
 * Nasceu aí o **Muay Thai moderno** como o conhecemos.
 
 ### E aqui no Brasil?
 
-O Muay Thai chegou ao Brasil em **1979**, na cidade de **Curitiba (PR)**, pelas mãos do Grão-Mestre **Nélio Naja** (Nélio Borges de Souza, 1957–2018). Nélio aprendeu técnicas de combate durante seu período como militar e em passagens pela Europa, onde teve contato com praticantes de Boxe Tailandês. Ao retornar ao Brasil, fundou sua academia mesclando elementos do Muay Thai com técnicas de Taekwondo, Boxe e Karate que já dominava, criando um estilo inicialmente conhecido como **"Boxe Tailandês à brasileira"** — que, anos depois, revelou possuir diferenças significativas em relação ao Muay Thai purista praticado nos estádios da Tailândia.
+O Muay Thai chegou ao Brasil no fim dos anos 1970 (por volta de **1979**), na cidade de **Curitiba (PR)**, pelas mãos do Grão-Mestre **Nélio Naja** (Nélio Borges de Souza, 1952–2018). Ex-paraquedista da Aeronáutica e faixa preta de Taekwondo, Nélio dizia ter aprendido o Boxe Tailandês em viagens ao exterior — versão que pesquisadores brasileiros já questionaram. Ao retornar ao Brasil, fundou sua academia mesclando elementos do Muay Thai com técnicas de Taekwondo, Boxe e Karate que já dominava, criando um estilo inicialmente conhecido como **"Boxe Tailandês à brasileira"** — que, anos depois, revelou possuir diferenças significativas em relação ao Muay Thai purista praticado nos estádios da Tailândia.
 
 **Nomes fundamentais na difusão do Muay Thai no Brasil:**
 * **Rudimar Fedrigo** — Fundador da lendária academia **Chute Boxe** (Curitiba), responsável por formar uma geração inteira de campeões mundiais de MMA.
 * **Luiz Alves** — Pioneiro na difusão do esporte no Rio de Janeiro.
-* **Flávio Molina** — Um dos maiores responsáveis pela organização do Muay Thai em São Paulo.
+* **Flávio Molina** — Presidente da primeira associação de Muay Thai do Brasil, fundada em 1980 no Rio de Janeiro.
 * **Wellington "Narany" Dias** — Mestre de diversas gerações de lutadores paulistas.
 
 Esses mestres formaram campeões que levaram o nome do Muay Thai brasileiro ao topo mundial do Vale-Tudo e do MMA, como **Anderson Silva**, **Wanderlei Silva**, **José "Pelé" Landi-Jons** e **Maurício "Shogun" Rua**.
@@ -148,7 +148,7 @@ Hoje, o Muay Thai vive sua **era de ouro mundial**. Na Tailândia, os grandes te
 * **Rajadamnern Stadium** (ราชดำเนินสเตเดียม) — Construído em **1945**, é o estádio mais antigo e prestigiado da Tailândia. Recentemente reformulado com o evento **Rajadamnern World Series (RWS)**, que profissionalizou o pagamento dos lutadores e atraiu atenção global.
 * **Lumpinee Stadium** (สนามมวยลุมพินี) — Inaugurado em **1956** e transferido para instalações modernas em 2014, é o segundo templo sagrado, rivalizando com o Rajadamnern em prestígio.
 
-Além disso, eventos de entretenimento globais como o **ONE Championship** (Singapura), **RWS** e a **IFMA** (International Federation of Muaythai Associations — que organiza o Campeonato Mundial de Muay Thai amador e trabalha rumo à inclusão olímpica) elevaram significativamente o status e a remuneração dos lutadores. A globalização da informação através de portais especializados como o **Acervo Thai** e de treinadores que interagem mundialmente aproxima a verdadeira tradição tailandesa do resto do mundo, corrigindo gradualmente os equívocos e "invenções" ocidentais que se cristalizaram ao longo das décadas.
+Além disso, eventos de entretenimento globais como o **ONE Championship** (Singapura), **RWS** e a **IFMA** (International Federation of Muaythai Associations — que organiza o Campeonato Mundial de Muay Thai amador e é reconhecida plenamente pelo Comitê Olímpico Internacional desde 2021, o que abre caminho para uma futura inclusão nos Jogos Olímpicos) elevaram significativamente o status e a remuneração dos lutadores. A globalização da informação através de portais especializados como o **Acervo Thai** e de treinadores que interagem mundialmente aproxima a verdadeira tradição tailandesa do resto do mundo, corrigindo gradualmente os equívocos e "invenções" ocidentais que se cristalizaram ao longo das décadas.
 
 ---
 
@@ -176,7 +176,7 @@ Iniciar no Muay Thai pode ser intimidador e fisicamente exigente. Muitos alunos 
 
 ## 5. EQUIPAMENTOS E ROUPAS PARA MUAY THAI
 
-![Equipamentos essenciais para o treino de Muay Thai](equipamentos_muaythai_1782956698996.png)
+![Equipamentos essenciais para o treino de Muay Thai](imagens/equipamentos_muaythai.png)
 *Conjunto dos principais equipamentos utilizados no treino de Muay Thai.*
 
 ### Roupas do Muay Thai
@@ -191,7 +191,7 @@ Iniciar no Muay Thai pode ser intimidador e fisicamente exigente. Muitos alunos 
 
 | Peso da Luva | Finalidade Principal |
 |-------------|---------------------|
-| 8oz – 10oz | Lutas profissionais (competição) |
+| 6oz – 10oz | Lutas profissionais (conforme a categoria de peso) |
 | 12oz | Treino em saco e aparadores (paos) |
 | 14oz | Sparring (para atletas leves, até 65kg) |
 | 16oz | Sparring (padrão obrigatório para segurança) |
@@ -228,7 +228,7 @@ A **atadura elástica** (ou bandagem) de **3 a 5 metros** é um dos itens mais i
 
 ## 6. TREINO
 
-![Sessão de treino com paos (Thai Pads) em academia tradicional](treino_pads_1782956734694.png)
+![Sessão de treino com paos (Thai Pads) em academia tradicional](imagens/treino_pads.png)
 *Treinador segurando os paos (aparadores) enquanto o atleta executa o chute circular com potência total — a essência do treino tailandês.*
 
 Um treino tradicional de Muay Thai costuma ser extremamente intenso, com duração de **1,5 a 2 horas** por sessão. Na Tailândia, os atletas profissionais treinam **duas vezes por dia** (manhã e tarde), seis dias por semana. Abaixo, a estrutura típica de uma sessão completa:
@@ -256,15 +256,15 @@ Um treino tradicional de Muay Thai costuma ser extremamente intenso, com duraç�
 
 ### O ringue
 
-![Ringue tradicional de Muay Thai em estádio tailandês](ringue_muaythai_1782956707128.png)
+![Ringue tradicional de Muay Thai em estádio tailandês](imagens/ringue_muaythai.png)
 *Ringue oficial de Muay Thai em estádio na Tailândia — elevado, com 4 cordas e cantos vermelho e azul.*
 
 O ringue oficial **não tem as medidas cravadas em 10m x 10m**, como se popularizou erroneamente em alguns materiais didáticos antigos no Brasil. As dimensões oficiais são:
 
 | Característica | Especificação |
 |---------------|--------------|
-| Área de luta (dentro das cordas) | **6,10m × 6,10m** (mínimo) a **7,30m × 7,30m** (máximo) |
-| Altura do tablado | Aproximadamente **1,0 a 1,5 metro** do solo |
+| Área de luta (dentro das cordas) | Profissional (WMC): **6,10m × 6,10m** a **7,30m × 7,30m**. Amador (IFMA): ringue menor, até cerca de **6,10m × 6,10m** |
+| Altura do tablado | Profissional (WMC): **1,20m a 1,50m** do solo. Amador (IFMA): **0,90m a 1,20m** |
 | Cordas | **4 cordas** horizontais, esticadas e revestidas de tecido |
 | Piso | Lona esticada sobre camadas de feltro e EVA para absorção de impacto |
 | Cantos | Vermelho (canto do lutador 1) e Azul (canto do lutador 2) |
@@ -274,7 +274,7 @@ O ringue oficial **não tem as medidas cravadas em 10m x 10m**, como se populari
 | Formato | Rounds | Duração | Intervalo | Contexto |
 |---------|--------|---------|-----------|----------|
 | **Profissional (Tailândia)** | 5 rounds | 3 min cada | 2 min | Rajadamnern, Lumpinee, RWS |
-| **Amador (IFMA)** | 3 rounds | 3 min cada | 1–2 min | Campeonatos mundiais, jogos universitários |
+| **Amador (IFMA)** | 3 rounds | 3 min cada | 1 min | Campeonatos mundiais, jogos universitários |
 | **Entretenimento (ONE FC)** | 3 ou 5 rounds | 3 min cada | Varia | Luvas de MMA (4oz) em alguns formatos |
 
 ### Pontuação e proibições
@@ -306,7 +306,7 @@ O árbitro central utiliza comandos curtos em tailandês durante a luta:
 
 ### Wai Kru
 
-![Lutador executando o Wai Kru Ram Muay com o Mongkon na cabeça](waikru_mongkon_1782956690921.png)
+![Lutador executando o Wai Kru Ram Muay com o Mongkon na cabeça](imagens/waikru_mongkon.png)
 *Nak Muay ajoelhado em reverência durante o Wai Kru, portando o Mongkon sagrado e o Prajied nos braços.*
 
 "Wai" (ไหว้) é a reverência tradicional tailandesa — juntar as palmas das mãos em posição de oração à frente do rosto. "Kru" (ครู) significa professor ou mestre. O **Wai Kru** é o ritual sagrado de reverência realizado no ringue antes de toda luta, onde o lutador homenageia:
@@ -333,7 +333,7 @@ A dança serve para selar e proteger o ringue, homenagear a escola, o campo de t
 
 ## 8. GRADUAÇÃO NO MUAY THAI
 
-![Pasted image](Pasted%20image%2020260702084827.png)
+![Pasted image](imagens/graduacao_prajied.png)
 *Sistema de cores do Prajied (Kruang) utilizado para graduação no Muay Thai ocidentalizado.*
 
 ### Ponto fundamental sobre graduação
@@ -368,36 +368,46 @@ O sistema mais difundido no Brasil divide as graduações em **cores puras e pon
 > [!NOTE]
 > As cores e a quantidade de graus **podem variar ligeiramente** entre federações e confederações estaduais e nacionais. A tabela acima representa o sistema mais comum utilizado no Brasil.
 
-### Escala número 2 — Sistema Khan (WMC / IFMA / Kru Muay Thai Association)
+### Escala número 2 — Sistema Khan (CBMTT)
 
-Para unificar a educação marcial internacionalmente, a **Kru Muay Thai Association** (vinculada ao governo tailandês) e a **WMC (World Muaythai Council)** estruturaram o sistema de **15 graus (Khans)** usando cores no Prajied para certificar praticantes, instrutores e mestres globalmente:
+O sistema de **16 graus (Khans)** abaixo é o adotado no Brasil pela **CBMTT — Confederação Brasileira de Muaythai Tradicional** (filiada à IFMA e ao WMC), usando cores no Prajied para certificar praticantes, instrutores e mestres. Outras entidades usam variações do sistema Khan — a Kru Muay Thai Association, da Tailândia, por exemplo, tem 19 graus. Cada grau tem um **tempo mínimo de permanência** antes do exame seguinte:
 
-| Khan  | Cor                                    | Categoria                   |
-| ----- | -------------------------------------- | --------------------------- |
-| 1–4   | Branco, Branco-Amarelo, Amarelo, Verde | Praticante iniciante        |
-| 5–7   | Verde-branco,  Azul, Azul-Branco       | Praticante intermediário    |
-| 7–10  | Marrom, Marrom-Branco, Vermelho        | Praticante avançado         |
-| 11    | Vermelho-Branco                        | Instrutor assistente        |
-| 12–13 | Preto, Preto-Branco                    | **Kru (Professor)**         |
-| 14    | Prata                                  | **Ajarn (Mestre)**          |
-| 15    | Ouro                                   | **Ajarn Yai (Grão-Mestre)** |
-| 16    | Ouro-branco                            | Grão-Nestre de Honra        |
+| Khan | Prajied | Experiência | Tempo mínimo |
+|------|---------|-------------|--------------|
+| 1º Khan Nueng | Branco | Iniciante | 3 meses |
+| 2º Khan Song | Amarelo | Iniciante | 3 meses |
+| 3º Khan Sam | Amarelo e Branco | Iniciante | 3 meses |
+| 4º Khan Sih | Verde | Iniciante | 3 meses |
+| 5º Khan Hah | Verde e Branco | Intermediário | 6 meses |
+| 6º Khan Hok | Azul | Intermediário | 6 meses |
+| 7º Khan Jed | Azul e Branco | Intermediário | 6 meses |
+| 8º Khan Pad | Marrom | Avançado | 6 meses |
+| 9º Khan Kaoh | Marrom e Branco | Avançado | 6 meses |
+| 10º Khan Sib | Vermelho | Avançado | 6 meses |
+| 11º Khan Sib Ed | Vermelho e Branco | Instrutor em Treinamento (*Kru Fueng Sorn*) | 12 meses — idade mínima 18 anos |
+| 12º Khan Sib Song | Preto | Instrutor (*Kru Puh Chuay*) | 24 meses — idade mínima 20 anos |
+| 13º Khan Sib Sam | Preto e Branco | Professor (**Kru**) | 36 meses — idade mínima 22 anos |
+| 14º Khan Sib Sih | Prata | Mestre (**Ajarn**) | Nomeado internacionalmente |
+| 15º Khan Sib Hah | Ouro | Grão-Mestre (**Ajarn Yai**) | Nomeado internacionalmente |
+| 16º Khan Sib Hok | Ouro e Prata | Grão-Mestre Honorário (*Po Ra Ma Jarn*) | Nomeado internacionalmente |
 
 ### Instrutores, professores e mestres
 
 Na estrutura tradicional tailandesa, as patentes são títulos sagrados chancelados após décadas de dedicação ao esporte:
 
-* **Kru (ครู) — Professor/Instrutor:** Pessoa capacitada a ensinar e transmitir o conhecimento da arte. No sistema Khan, corresponde aos graus 12 a 13. É o título mais comum para treinadores de academia.
+* **Kru (ครู) — Professor/Instrutor:** Pessoa capacitada a ensinar e transmitir o conhecimento da arte. No sistema Khan, a formação de instrutor vai do 11º Khan (*Kru Fueng Sorn*, instrutor em treinamento) ao 12º (*Kru Puh Chuay*, instrutor), e o título de **Kru** corresponde ao 13º Khan. É o título mais comum para treinadores de academia.
 
 * **Ajarn (อาจารย์) — Mestre Pleno:** Treinador sênior de vasta experiência e conhecimento. A palavra vem do sânscrito *Acharya*, que significa "mestre erudito" ou "aquele que ensina pelo exemplo". Corresponde ao Khan 14.
 
-* **Ajarn Yai (อาจารย์ใหญ่) — Grão-Mestre:** O título mais elevado, reservado ao mestre supremo de uma linhagem. É uma honraria concedida por mérito e reconhecimento da comunidade marcial. Corresponde ao Khan 15 (Prajied Ouro/Dourado).
+* **Ajarn Yai (อาจารย์ใหญ่) — Grão-Mestre:** O título mais elevado, reservado ao mestre supremo de uma linhagem. É uma honraria concedida por mérito e reconhecimento da comunidade marcial. Corresponde ao Khan 15 (Prajied Ouro).
+
+* **Po Ra Ma Jarn — Grão-Mestre Honorário:** Título honorífico máximo do sistema Khan, concedido por nomeação internacional. Corresponde ao Khan 16 (Prajied Ouro e Prata).
 
 ### Como acontece a graduação
 
 No Brasil e no mundo ocidentalizado, as equipes realizam **exames de avaliação semestrais ou anuais**. A aprovação depende de critérios rigorosos que incluem:
 
-* **Tempo mínimo de treino** na graduação atual (geralmente 6 meses a 1 ano).
+* **Tempo mínimo de treino** na graduação atual (no sistema Khan, de 3 meses nos graus iniciais a 36 meses no 13º Khan — ver tabela acima).
 * **Frequência** regular nos treinos (muitas academias exigem mínimo de 3x por semana).
 * **Avaliação contínua** do comportamento, respeito e disciplina ao longo do período.
 * **Aprovação do Kru responsável** — que pode recusar a participação de alunos que considere não estarem prontos.
@@ -439,7 +449,8 @@ O exame costuma ser um dos momentos mais **desafiadores e marcantes** na vida do
 | **Muay Tae** | มวยเตะ | Estilo especialista em chutes |
 | **Muay Sok** | มวยศอก | Estilo especialista em cotoveladas |
 | **Muay Pam** | มวยปล้ำ | Estilo especialista em clinche |
-| **Jai Dee** | จัยดี | "Coração forte" — ter coragem e determinação |
+| **Jai Su** | ใจสู้ | "Coração que luta" — espírito de luta, coragem e determinação |
+| **Jai Dee** | ใจดี | "Bom coração" — pessoa gentil, generosa |
 | **Kard Chuek** | คาดเชือก | Lutas com cordas de cânhamo nas mãos (antigo) |
 
 ### Cumprimentos em tailandês
@@ -477,7 +488,7 @@ Utilizados na contagem de exercícios, flexões, repetições e rounds durante o
 
 ### Bases e posturas (Jot Muay / จดมวย)
 
-![Postura de guarda correta do Muay Thai (Jot Muay)](base_guarda_1782956715497.png)
+![Postura de guarda correta do Muay Thai (Jot Muay)](imagens/base_guarda.png)
 *Posição de guarda (Jot Muay): tronco ereto, mãos na altura dos olhos, cotovelos protegendo costelas, queixo travado no peito.*
 
 No Muay Thai tradicional, a postura exige que o **tronco fique ereto**, diferentemente do boxe inglês, onde o lutador esconde o queixo curvando excessivamente os ombros para frente. Essa verticalidade é necessária porque:
@@ -487,7 +498,7 @@ No Muay Thai tradicional, a postura exige que o **tronco fique ereto**, diferent
 * Cotoveladas e joelhadas exigem proximidade e postura ereta para gerar potência.
 
 **Elementos da postura correta:**
-* **Pés:** Distância de um ombro e meio entre si. O pé da frente apontado para o oponente, o pé de trás em ângulo de 45°. Peso levemente recuado (55% atrás, 45% na frente).
+* **Pés:** Distância de um ombro e meio entre si. O pé da frente apontado para o oponente, o pé de trás em ângulo de 45°. Peso dividido entre as pernas, levemente mais atrás.
 * **Mãos:** Na altura dos olhos/sobrancelhas, protegendo o rosto. Os punhos semifechados, prontos para socar ou bloquear.
 * **Cotovelos:** Fechados, apontando para baixo, protegendo as costelas flutuantes (alvos preferenciais do chute circular).
 * **Queixo:** Travado no peito, nunca exposto. O queixo levantado é o convite para nocaute.
@@ -512,7 +523,7 @@ A "dança dos pés" do Muay Thai é **menos saltitante** que a do Karate e **men
 
 ### Socos ("Chok" / "Mahd" — หมัด)
 
-![Pasted image](Pasted%20image%2020260702104455.png)
+![Pasted image](imagens/socos_mahd.png)
 *Os principais socos do Muay Thai: Jab (Mahd Trong), Direto (Mahd Tawat), Gancho (Mahd Wiang San) e Uppercut (Mahd Ngat).*
 
 > **Nota linguística:** A palavra **"Chok"** (ชก) é frequentemente usada no Brasil para se referir aos socos, mas na verdade significa "bater" ou "lutar" de forma genérica — é o comando que o árbitro grita para iniciar a luta ("Chok!"). O termo **técnico correto** para golpes com os punhos (socos) em tailandês é **"Mahd"** (หมัด).
@@ -529,7 +540,7 @@ Os socos no Muay Thai recebem menos ênfase que os chutes e joelhadas na pontua�
 
 ### Cotoveladas ("Sok" — ศอก)
 
-![Técnicas de cotoveladas do Muay Thai (Sok)](cotoveladas_sok_1782956627472.png)
+![Técnicas de cotoveladas do Muay Thai (Sok)](imagens/cotoveladas_sok.png)
 *As principais cotoveladas: Sok Tee (diagonal), Sok Tad (horizontal), Sok Ngat (ascendente) e Sok Klab (giratória).*
 
 A cotovelada é a **assinatura letal do Muay Thai** — o golpe que separa esta arte de todas as outras. A ponta do cotovelo é uma das partes mais duras do corpo humano, e quando usada corretamente, causa os temidos **cortes profundos nos supercílios** que enchem o rosto de sangue e podem encerrar a luta por interrupção médica (TKO por corte).
@@ -545,7 +556,7 @@ A cotovelada é a **assinatura letal do Muay Thai** — o golpe que separa esta 
 
 ### Teep: empurrões com a sola do pé (ถีบ)
 
-![Técnica do Teep (chute frontal de empurrão)](teep_frontkick_1782956663017.png)
+![Técnica do Teep (chute frontal de empurrão)](imagens/teep_frontkick.png)
 *Execução do Teep Trong: o chute frontal de empurrão que controla a distância e desequilibra o oponente.*
 
 O Teep é o golpe de **controle de distância** por excelência do Muay Thai, funcionando como o "jab das pernas". É disparado em **linha reta** usando a **sola do pé** (e não a canela como nos chutes circulares).
@@ -560,7 +571,7 @@ O Teep é o golpe de **controle de distância** por excelência do Muay Thai, fu
 
 ### Chutes ("Teh" — เตะ)
 
-![Técnicas de chutes do Muay Thai (Teh)](chutes_teh_1782956646439.png)
+![Técnicas de chutes do Muay Thai (Teh)](imagens/chutes_teh.png)
 *Os três chutes fundamentais: Low Kick (Teh Kha), Middle Kick (Teh Lam Toa) e High Kick (Teh Kan Kao).*
 
 Os chutes do Muay Thai são reconhecidos mundialmente por sua **capacidade destrutiva de quebrar ossos**. A mecânica é fundamentalmente diferente do chute do Karate ou do Taekwondo: a perna **não tem recuo** (não "estala" como um chicote). Ela **gira atravessando o alvo** como um taco de beisebol, acertando com o **meio ou o terço final do osso da tíbia (canela)**, e **não com o peito do pé** — por isso a importância do condicionamento de canela nos treinos.
@@ -574,7 +585,7 @@ Os chutes do Muay Thai são reconhecidos mundialmente por sua **capacidade destr
 
 ### Joelhadas ("Khao" — เข่า)
 
-![Técnicas de joelhadas do Muay Thai (Khao)](joelhadas_khao_1782956655866.png)
+![Técnicas de joelhadas do Muay Thai (Khao)](imagens/joelhadas_khao.png)
 *Joelhadas fundamentais: Khao Trong (frontal), Khao Loy (voadora) e Khao Khong (curva lateral no clinche).*
 
 As joelhadas são uma das armas mais devastadoras do arsenal do Nak Muay, geralmente combinadas com a posição agarrada (clinche), mas também usadas em distância longa como golpes surpresa.
@@ -589,7 +600,7 @@ As joelhadas são uma das armas mais devastadoras do arsenal do Nak Muay, geralm
 
 ### Clinche ("Plam" — ปล้ำ)
 
-![Técnica de clinche do Muay Thai (Plam)](clinche_plam_1782956670457.png)
+![Técnica de clinche do Muay Thai (Plam)](imagens/clinche_plam.png)
 *O clinche do Muay Thai: pegada dupla de nuca (Double Collar Tie), controle postural e joelhada no corpo.*
 
 O clinche é onde, na Tailândia, se diz que **"meninos são separados dos homens"**. O *Plam* (ปล้ำ) é a fase de luta agarrada em pé — e, diferente do clinche do Boxe (onde o objetivo é "amarrar" a luta até o árbitro separar), o clinche do Muay Thai é uma **"guerra de posição"** extremamente técnica e brutal.
